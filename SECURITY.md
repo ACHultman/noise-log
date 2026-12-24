@@ -10,6 +10,8 @@ Fixes land on `main`, are deployed to the site, and go into a new tagged release
 
 **The web app** is a static site. It has no server of its own, no account and no analytics. It stores the log in the browser's IndexedDB on your device. A Content Security Policy allows scripts, styles and connections from its own origin only. Its one network request after loading is a `HEAD` to its own `build.json`, to compare the phone's clock with the server's.
 
+**The crowd map** is built and not switched on. The released app is compiled without a backend address: the code that could send a record is not in it, and its Content Security Policy is unchanged. `backend/` holds a Cloudflare Worker that has never been deployed. If it is ever switched on, the policy gains exactly one origin in `connect-src`, and this file has to change in the same commit. See [docs/crowd-map-proposal.md](docs/crowd-map-proposal.md).
+
 **The MCP server** is a local process that speaks MCP on stdin and stdout and reads one file you name. It opens no sockets, makes no network calls, runs no subprocesses and writes nothing.
 
 ## What it defends against

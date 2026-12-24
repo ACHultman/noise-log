@@ -39,6 +39,12 @@ jobs:
         run: npm run --silent dsp-report >> "$GITHUB_STEP_SUMMARY"
       - name: The example log is what the script writes
         run: node scripts/make-example.ts && git diff --exit-code examples/
+      # The crowd map is built and not switched on. These keep its generated files honest.
+      - name: The map's area shapes and demo figures are what the scripts write
+        run: node scripts/make-areas.mjs && node sim/make-demo.ts && git diff --exit-code src/app/crowd/
+      - name: The simulation reproduces its published results
+        if: matrix.node == 24
+        run: node sim/run.ts && git diff --exit-code sim/results.json docs/crowd-map-simulation.md
 
   e2e:
     name: Browser tests, ${{ matrix.browser }}
@@ -70,12 +76,44 @@ jobs:
       - name: Real getUserMedia with Chromium's fake capture device
         if: matrix.browser == 'chromium'
         run: npx playwright test --project=chromium-real-capture
+      # The app built WITH a backend address, which the deployed app is not, against a
+      # pretend backend inside the browser. Nothing is contacted.
+      - name: Consent, sharing and deletion in a build that has a backend
+        if: matrix.browser == 'chromium'
+        run: npx playwright test --project=chromium-crowd
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: playwright-${{ matrix.browser }}
           path: test-results
           retention-days: 7
+
+  backend:
+    # The crowd map's backend, in Cloudflare's local runtime with a local SQLite file.
+    # Nothing is deployed and no Cloudflare account or token is involved.
+    name: Crowd map backend, local runtime only
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            backend/package-lock.json
+      - run: npm ci
+      - run: npm ci
+        working-directory: backend
+      - run: npx eslint -c eslint.backend.config.js backend
+      - name: Types, schema, ingestion fuzzing, limits, deletion, aggregation, attack suite, the Worker itself
+        run: npm run check
+        working-directory: backend
+      - name: The attack suite's recorded results are what a run produces
+        run: git diff --exit-code backend/attack-results.json
 
   pedant:
     name: mcp-pedant audit of the MCP server
@@ -114,7 +152,7 @@ jobs:
   deploy:
     name: Deploy to GitHub Pages
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [check, e2e, pedant, secrets]
+    needs: [check, e2e, backend, pedant, secrets]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -159,7 +197,8 @@ jobs:
           EXPECT_COMMIT: ${{ github.sha }}
         run: npm run check:deployed
       - run: npx playwright install --with-deps chromium
-      - name: Log an entry on the deployed site
+      # The map spec fails if the deployed page asks any other origin for anything, or lacks the demo banner.
+      - name: Log an entry on the deployed site, and open the demo map
         env:
           BASE_URL: ${{ needs.deploy.outputs.url }}
-        run: npx playwright test logging shell --project=chromium
+        run: npx playwright test logging shell map --project=chromium

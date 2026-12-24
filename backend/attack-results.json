@@ -1,0 +1,52 @@
+[
+  {
+    "attack": "One device sends 720 records in 36 requests over 12 days",
+    "outcome": "60 stored, 33 requests refused. Night share 25% -> 30% (bound 1/21 = 4.8 points before rounding). Reports per contributor unchanged at 1 a week.",
+    "stopped": "bounded"
+  },
+  {
+    "attack": "One pseudonym submits for four areas",
+    "outcome": "Accepted for the first; the second pilot area refused (409); areas outside the pilot refused (403).",
+    "stopped": "yes"
+  },
+  {
+    "attack": "A script on one network invents 350 contributors over 7 days",
+    "outcome": "8 accepted: 5 on the first day, 3 on the second, none after. Short of the 20 an area needs, so nothing was published. Three such networks (home, work, a phone plan) would be enough.",
+    "stopped": "bounded"
+  },
+  {
+    "attack": "Five coordinated devices on five networks among 20 honest contributors",
+    "outcome": "Night share 25% -> 20%; afternoon share 25% -> 40% (bound 5/25 = 20 points). Nothing distinguishes them from five neighbours.",
+    "stopped": "no"
+  },
+  {
+    "attack": "250 addresses on 250 networks in one day (a proxy pool)",
+    "outcome": "200 accepted, then collection closed for the day for everyone, honest contributors included. The invented area was published: \"200-499 contributors\", night share 100%. The daily cap bounds the damage per day and is itself a way to deny service.",
+    "stopped": "no"
+  },
+  {
+    "attack": "Replaying a captured submission five times",
+    "outcome": "Recognised by record handle each time; nothing added. (Capturing it needs to break TLS, and whoever can also holds the pseudonym and could delete that month for the victim.)",
+    "stopped": "yes"
+  },
+  {
+    "attack": "Backfilling closed months, or filling future ones",
+    "outcome": "All refused. A published month cannot be added to.",
+    "stopped": "yes"
+  },
+  {
+    "attack": "Polling /v1/cells during a month to see a contribution arrive",
+    "outcome": "Nothing about an open month is served. After it closes the area shows \"20-49 contributors\" and shares rounded to 5 points; 23 contributors and 20 look the same.",
+    "stopped": "yes"
+  },
+  {
+    "attack": "100 guessed deletion handles from one network",
+    "outcome": "0 deleted; 40 refused by the request limit. A handle is 256 random bits.",
+    "stopped": "yes"
+  },
+  {
+    "attack": "A page on another site posts from visitors’ browsers",
+    "outcome": "Refused by Origin, so visitors’ addresses cannot be borrowed as \"networks\". A script outside a browser sets any Origin it likes; this is not a defence against scripts.",
+    "stopped": "yes"
+  }
+]

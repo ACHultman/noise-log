@@ -553,6 +553,171 @@ pre.code {
   border-radius: 10px;
   padding: 0.8rem;
 }
+/* The shared map. */
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0.2rem 0;
+}
+.check input {
+  width: 1.4rem;
+  height: 1.4rem;
+  flex: none;
+}
+.scroll-x {
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+table.nowrap th,
+table.nowrap td {
+  white-space: nowrap;
+  padding-right: 0.8rem;
+  vertical-align: middle;
+}
+table.plain caption {
+  text-align: left;
+  font-weight: 700;
+  padding: 0.9rem 0 0.2rem;
+}
+.area-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.area h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1.1rem;
+}
+.facts {
+  margin: 0;
+}
+.facts dt {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 0.4rem;
+}
+.facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+.map-figure {
+  margin: 0.8rem 0;
+}
+.area-map {
+  width: 100%;
+  height: auto;
+  display: block;
+  /* Four ordered steps of one hue, chosen separately for each theme so the lowest step still stands off the page. */
+  --step-0: #1757ac;
+  --step-1: #257de0;
+  --step-2: #6aabf1;
+  --step-3: #b6d5f8;
+  --ink-0: #ffffff;
+  --ink-1: #06121d;
+  --ink-2: #06121d;
+  --ink-3: #06121d;
+}
+:root[data-theme='light'] .area-map,
+:root[data-theme='light'] .legend {
+  --step-0: #6aabf1;
+  --step-1: #338ced;
+  --step-2: #1b64be;
+  --step-3: #0e3d7e;
+  --ink-0: #06121d;
+  --ink-1: #06121d;
+  --ink-2: #ffffff;
+  --ink-3: #ffffff;
+}
+.legend {
+  --step-0: #1757ac;
+  --step-1: #257de0;
+  --step-2: #6aabf1;
+  --step-3: #b6d5f8;
+}
+.area-shape path {
+  stroke: var(--bg);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.area-shape text {
+  font-size: 26px;
+  font-weight: 700;
+  pointer-events: none;
+}
+.area-shape.step-0 path {
+  fill: var(--step-0);
+}
+.area-shape.step-1 path {
+  fill: var(--step-1);
+}
+.area-shape.step-2 path {
+  fill: var(--step-2);
+}
+.area-shape.step-3 path {
+  fill: var(--step-3);
+}
+.area-shape.step-0 text {
+  fill: var(--ink-0);
+}
+.area-shape.step-1 text {
+  fill: var(--ink-1);
+}
+.area-shape.step-2 text {
+  fill: var(--ink-2);
+}
+.area-shape.step-3 text {
+  fill: var(--ink-3);
+}
+.area-shape.few path {
+  fill: url(#withheld);
+}
+.area-shape.out path {
+  fill: var(--surface);
+}
+.hatch {
+  stroke: var(--line);
+  stroke-width: 3;
+}
+.legend {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+}
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.swatch {
+  display: inline-block;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+}
+.swatch.step-0 {
+  background: var(--step-0);
+}
+.swatch.step-1 {
+  background: var(--step-1);
+}
+.swatch.step-2 {
+  background: var(--step-2);
+}
+.swatch.step-3 {
+  background: var(--step-3);
+}
+.swatch.few {
+  background: repeating-linear-gradient(135deg, var(--line) 0 2px, var(--surface) 2px 6px);
+}
+.swatch.out {
+  background: var(--surface);
+}
 .noscript {
   padding: 1rem;
 }

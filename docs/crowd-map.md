@@ -1,6 +1,8 @@
 # A shared noise map: design note
 
-**This is a design note, not a feature.** noise-log uploads nothing. There is no server, no account and no code path that sends a log anywhere. What exists today is a format and a preview of it, so the idea can be argued with before anything is built.
+> **Superseded in part, 2026-12-24.** [crowd-map-proposal.md](crowd-map-proposal.md) answers the open questions below and describes what has since been built and left switched off. The record it proposes is coarser than the one in the table here, and carries no level. This note is kept because its cautions still stand, the last one above all: who should hold the data is a question the proposal hands back rather than answers.
+
+**This is a design note, not a feature.** noise-log uploads nothing. There is no server, no account and, in the released app, no code path that sends a log anywhere. What exists today is a format and a preview of it, so the idea can be argued with before anything is built.
 
 ## Why think about it at all
 

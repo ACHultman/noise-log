@@ -6,3 +6,13 @@ test-results
 playwright-report
 CHANGELOG.md
 examples
+data
+src/app/crowd/areas-geo.ts
+src/app/crowd/demo-cells.ts
+sim/results.json
+backend/node_modules
+backend/.tmp
+backend/.wrangler
+backend/attack-results.json
+docs/crowd-map-simulation.md
+backend/wrangler.jsonc

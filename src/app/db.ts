@@ -241,6 +241,21 @@ export async function setCalibration(calibration: Calibration | null): Promise<v
   await kvSet('calibration', calibration);
 }
 
+/**
+ * What the shared-map screens keep on this device: the secret that proves which
+ * shared records are this device's, and the list of what was sent. Read and
+ * written only by src/app/crowd, which exists only in a build with a backend.
+ * It is not part of a backup.
+ */
+export async function getCrowdState<T>(): Promise<T | null> {
+  return kvGet<T>('crowd');
+}
+
+export async function setCrowdState(state: unknown): Promise<void> {
+  if (state === null) await tx(['kv'], 'readwrite', (t) => t.objectStore('kv').delete('crowd'));
+  else await kvSet('crowd', state);
+}
+
 /** Replace or merge the whole log from an imported archive, in one transaction. */
 export async function importAll(
   data: {
