@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>noise-log</title>
+    <meta
+      name="description"
+      content="Keep a dated, measured record of a noise problem on your phone. Nothing is uploaded."
+    />
+    <meta name="theme-color" content="#0f1217" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <script type="module" src="/src/app/main.ts"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div id="mic-banner" class="mic-banner" role="status" hidden></div>
+    <header class="top">
+      <a class="brand" href="#/">noise-log</a>
+      <span id="mic-state" class="mic-state">Microphone off</span>
+    </header>
+    <main id="main" tabindex="-1"></main>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#/" data-tab="log">Log</a>
+      <a href="#/entries" data-tab="entries">Entries</a>
+      <a href="#/report" data-tab="report">Report</a>
+      <a href="#/rules" data-tab="rules">Rules</a>
+      <a href="#/setup" data-tab="setup">Setup</a>
+    </nav>
+    <div id="announcer" class="sr-only" aria-live="polite"></div>
+    <noscript>
+      <p class="noscript">
+        noise-log is a web app and needs JavaScript. Nothing you log leaves this device.
+      </p>
+    </noscript>
+  </body>
+</html>

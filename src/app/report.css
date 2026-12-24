@@ -1,0 +1,156 @@
+/* Styles for the report. Used inside the app and copied whole into the
+   standalone HTML export, so it depends on nothing outside this file. */
+.report {
+  --ink: #16181b;
+  --rule: #b9bec6;
+  --soft: #4a5260;
+  --night: #e3e6ee;
+  --bar: #2b4a6f;
+  color: var(--ink);
+  background: #fff;
+  font:
+    15px/1.5 Georgia,
+    'Times New Roman',
+    serif;
+  padding: 1.25rem;
+  max-width: 60rem;
+  margin: 0 auto;
+}
+body.standalone {
+  margin: 0;
+  background: #fff;
+}
+.report h1 {
+  font-size: 1.7rem;
+  margin: 0 0 0.2rem;
+}
+.report h2 {
+  font-size: 1.1rem;
+  margin: 1.6rem 0 0.5rem;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid var(--rule);
+}
+.report p {
+  margin: 0.5rem 0;
+}
+.report .lede,
+.report .note,
+.report .cite,
+.report footer {
+  color: var(--soft);
+}
+.report .note,
+.report .cite,
+.report footer,
+.report .legend {
+  font-size: 0.86rem;
+}
+.report table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.6rem 0;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  font-size: 0.82rem;
+}
+.report th,
+.report td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.3rem 0.5rem 0.3rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.report .kv th {
+  width: 55%;
+  font-weight: normal;
+  color: var(--soft);
+}
+.report .kv td {
+  font-weight: 600;
+}
+.report .hours,
+.report .kv {
+  max-width: 34rem;
+}
+.report .entries td:nth-child(-n + 5) {
+  white-space: nowrap;
+}
+.report .flags {
+  color: var(--soft);
+  white-space: normal;
+}
+.report code {
+  font-size: 0.72rem;
+  word-break: break-all;
+}
+.report .legend dt {
+  font-weight: 600;
+  margin-top: 0.4rem;
+}
+.report .legend dd {
+  margin: 0;
+}
+.report .rules {
+  padding-left: 1.1rem;
+}
+.report .rules li {
+  margin-bottom: 0.6rem;
+}
+.report q {
+  font-style: italic;
+}
+.report .cite {
+  display: block;
+}
+.report a {
+  color: inherit;
+  word-break: break-all;
+}
+.report .chart {
+  width: 100%;
+  max-width: 45rem;
+  height: auto;
+  display: block;
+}
+.report .chart-night {
+  fill: var(--night);
+}
+.report .chart-bar {
+  fill: var(--bar);
+}
+.report .chart-grid {
+  stroke: var(--rule);
+  stroke-width: 0.5;
+}
+.report .chart-label {
+  font:
+    11px system-ui,
+    sans-serif;
+  fill: var(--soft);
+}
+.report .sign {
+  margin-top: 2rem;
+}
+.report .table-scroll {
+  overflow-x: auto;
+}
+@media print {
+  .report {
+    padding: 0;
+    max-width: none;
+    font-size: 10.5pt;
+  }
+  .report h2 {
+    break-after: avoid;
+  }
+  .report tr,
+  .report .declaration {
+    break-inside: avoid;
+  }
+  .report thead {
+    display: table-header-group;
+  }
+}

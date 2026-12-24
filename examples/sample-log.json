@@ -1,0 +1,1328 @@
+{
+  "format": "noise-log",
+  "schemaVersion": 1,
+  "exportedUtc": "2026-04-01T17:00:00.000Z",
+  "app": {
+    "name": "noise-log",
+    "version": "0.1.0"
+  },
+  "profile": {
+    "name": "Sample Tenant (invented data)",
+    "address": "Unit 302, an invented address",
+    "jurisdiction": "ca-bc-vancouver"
+  },
+  "incidents": [
+    {
+      "id": "example-01",
+      "kind": "measured",
+      "startUtc": "2026-03-02T14:02:00.000Z",
+      "endUtc": "2026-03-02T14:09:00.000Z",
+      "timeZone": "America/Vancouver",
+      "utcOffsetMinutes": -480,
+      "durationSeconds": 420,
+      "timesEstimated": false,
+      "clockCheck": null,
+      "category": "construction",
+      "place": "Bedroom",
+      "windows": "closed",
+      "sourceDescription": "the building site across the lane",
+      "effects": [
+        "woke"
+      ],
+      "loudness": null,
+      "note": "Jackhammer, then a truck reversing.",
+      "level": {
+        "sampleRate": 48000,
+        "seconds": 420,
+        "leqA": -40,
+        "leqC": -34,
+        "leqZ": -33,
+        "lafMax": -27,
+        "l10": -36,
+        "l50": -42,
+        "l90": -55,
+        "peak": -12,
+        "clippedSamples": 0,
+        "bands": [
+          {
+            "hz": 31.5,
+            "leq": -60
+          },
+          {
+            "hz": 63,
+            "leq": -45
+          },
+          {
+            "hz": 125,
+            "leq": -40
+          },
+          {
+            "hz": 250,
+            "leq": -42
+          },
+          {
+            "hz": 500,
+            "leq": -45
+          },
+          {
+            "hz": 1000,
+            "leq": -48
+          },
+          {
+            "hz": 2000,
+            "leq": -52
+          },
+          {
+            "hz": 4000,
+            "leq": -58
+          },
+          {
+            "hz": 8000,
+            "leq": -64
+          }
+        ],
+        "trace": {
+          "a": [
+            -41,
+            -40,
+            -39.5,
+            -40.2
+          ],
+          "c": [
+            -35,
+            -34,
+            -33.5,
+            -34.1
+          ]
+        }
+      },
+      "capture": {
+        "sampleRate": 48000,
+        "autoGainControl": false,
+        "noiseSuppression": false,
+        "echoCancellation": false,
+        "voiceIsolation": null,
+        "channelCount": 1,
+        "deviceLabel": "",
+        "browser": "Chrome 140 on Android"
+      },
+      "wallSeconds": 420,
+      "clip": null,
+      "createdUtc": "2026-03-02T14:09:00.000Z",
+      "editedUtc": null
+    },
+    {
+      "id": "example-02",
+      "kind": "measured",
+      "startUtc": "2026-03-03T14:20:00.000Z",
+      "endUtc": "2026-03-03T14:55:00.000Z",
+      "timeZone": "America/Vancouver",
+      "utcOffsetMinutes": -480,
+      "durationSeconds": 2100,
+      "timesEstimated": false,
+      "clockCheck": null,
+      "category": "construction",
+      "place": "Bedroom",
+      "windows": "closed",
+      "sourceDescription": "the building site across the lane",
+      "effects": [
+        "woke"
+      ],
+      "loudness": null,
+      "note": "Concrete saw.",
+      "level": {
+        "sampleRate": 48000,
+        "seconds": 2100,
+        "leqA": -40,
+        "leqC": -34,
+        "leqZ": -33,
+        "lafMax": -27,
+        "l10": -36,
+        "l50": -42,
+        "l90": -55,
+        "peak": -12,
+        "clippedSamples": 0,
+        "bands": [
+          {
+            "hz": 31.5,
+            "leq": -60
+          },
+          {
+            "hz": 63,
+            "leq": -45
+          },
+          {
+            "hz": 125,
+            "leq": -40
+          },
+          {
+            "hz": 250,
+            "leq": -42
+          },
+          {
+            "hz": 500,
+            "leq": -45
+          },
+          {
+            "hz": 1000,
+            "leq": -48
+          },
+          {
+            "hz": 2000,
+            "leq": -52
+          },
+          {
+            "hz": 4000,
+            "leq": -58
+          },
+          {
+            "hz": 8000,
+            "leq": -64
+          }
+        ],
+        "trace": {
+          "a": [
+            -41,
+            -40,
+            -39.5,
+            -40.2
+          ],
+          "c": [
+            -35,
+            -34,
+            -33.5,
+            -34.1
+          ]
+        }
+      },
+      "capture": {
+        "sampleRate": 48000,
+        "autoGainControl": false,
+        "noiseSuppression": false,
+        "echoCancellation": false,
+        "voiceIsolation": null,
+        "channelCount": 1,
+        "deviceLabel": "",
+        "browser": "Chrome 140 on Android"
+      },
+      "wallSeconds": 2100,
+      "clip": null,
+      "createdUtc": "2026-03-03T14:55:00.000Z",
+      "editedUtc": null
+    },
+    {
+      "id": "example-03",
+      "kind": "measured",
+      "startUtc": "2026-03-04T07:10:00.000Z",
+      "endUtc": "2026-03-04T08:30:00.000Z",
+      "timeZone": "America/Vancouver",
+      "utcOffsetMinutes": -480,
+      "durationSeconds": 4800,
+      "timesEstimated": false,
+      "clockCheck": null,
+      "category": "music",
+      "place": "Bedroom",
+      "windows": "closed",
+      "sourceDescription": "the unit below",
+      "effects": [
+        "no-sleep"
+      ],
+      "loudness": 4,
+      "note": "Bass through the floor.",
+      "level": {
+        "sampleRate": 48000,
+        "seconds": 4800,
+        "leqA": -45,
+        "leqC": -29,
+        "leqZ": -33,
+        "lafMax": -38,
+        "l10": -36,
+        "l50": -42,
+        "l90": -55,
+        "peak": -12,
+        "clippedSamples": 0,
+        "bands": [
+          {
+            "hz": 31.5,
+            "leq": -60
+          },
+          {
+            "hz": 63,
+            "leq": -45
+          },
+          {
+            "hz": 125,
+            "leq": -40
+          },
+          {
+            "hz": 250,
+            "leq": -42
+          },
+          {
+            "hz": 500,
+            "leq": -45
+          },
+          {
+            "hz": 1000,
+            "leq": -48
+          },
+          {
+            "hz": 2000,
+            "leq": -52
+          },
+          {
+            "hz": 4000,
+            "leq": -58
+          },
+          {
+            "hz": 8000,
+            "leq": -64
+          }
+        ],
+        "trace": {
+          "a": [
+            -41,
+            -40,
+            -39.5,
+            -40.2
+          ],
+          "c": [
+            -35,
+            -34,
+            -33.5,
+            -34.1
+          ]
+        }
+      },
+      "capture": {
+        "sampleRate": 48000,
+        "autoGainControl": false,
+        "noiseSuppression": false,
+        "echoCancellation": false,
+        "voiceIsolation": null,
+        "channelCount": 1,
+        "deviceLabel": "",
+        "browser": "Chrome 140 on Android"
+      },
+      "wallSeconds": 4800,
+      "clip": null,
+      "createdUtc": "2026-03-04T08:30:00.000Z",
+      "editedUtc": null
+    },
+    {
+      "id": "example-04",
+      "kind": "measured",
+      "startUtc": "2026-03-05T14:15:00.000Z",
+      "endUtc": "2026-03-05T14:45:00.000Z",
+      "timeZone": "America/Vancouver",
+      "utcOffsetMinutes": -480,
+      "durationSeconds": 1800,
+      "timesEstimated": false,
+      "clockCheck": null,
+      "category": "construction",
+      "place": "Bedroom",
+      "windows": "closed",
+      "sourceDescription": "the building site across the lane",
+      "effects": [],
+      "loudness": null,
+      "note": "Excavator.",
+      "level": {
+        "sampleRate": 48000,
+        "seconds": 420,
+        "leqA": -18,
+        "leqC": -34,
+        "leqZ": -33,
+        "lafMax": -6,
+        "l10": -36,
+        "l50": -42,
+        "l90": -55,
+        "peak": -12,
+        "clippedSamples": 0,
+        "bands": [
+          {
+            "hz": 31.5,
+            "leq": -60
+          },
+          {
+            "hz": 63,
+            "leq": -45
+          },
+          {
+            "hz": 125,
+            "leq": -40
+          },
+          {
+            "hz": 250,
+            "leq": -42
+          },
+          {
+            "hz": 500,
+            "leq": -45
+          },
+          {
+            "hz": 1000,
+            "leq": -48
+          },
+          {
+            "hz": 2000,
+            "leq": -52
+          },
+          {
+            "hz": 4000,
+            "leq": -58
+          },
+          {
+            "hz": 8000,
+            "leq": -64
+          }
+        ],
+        "trace": {
+          "a": [
+            -41,
+            -40,
+            -39.5,
+            -40.2
+          ],
+          "c": [
+            -35,
+            -34,
+            -33.5,
+            -34.1
+          ]
+        }
+      },
+      "capture": {
+        "sampleRate": 48000,
+        "autoGainControl": false,
+        "noiseSuppression": false,
+        "echoCancellation": false,
+        "voiceIsolation": null,
+        "channelCount": 1,
+        "deviceLabel": "",
+        "browser": "Chrome 140 on Android"
+      },
+      "wallSeconds": 1800,
+      "clip": null,
+      "createdUtc": "2026-03-05T14:45:00.000Z",
+      "editedUtc": null
+    },
+    {
+      "id": "example-05",
+      "kind": "measured",
+      "startUtc": "2026-03-07T16:40:00.000Z",
+      "endUtc": "2026-03-07T17:30:00.000Z",
+      "timeZone": "America/Vancouver",
+      "utcOffsetMinutes": -480,
+      "durationSeconds": 3000,
+      "timesEstimated": false,
+      "clockCheck": null,
+      "category": "construction",
+      "place": "Kitchen",
+      "windows": "open",
+      "sourceDescription": "the building site across the lane",
+      "effects": [],
+      "loudness": null,
+      "note": "Hammering. Saturday.",
+      "level": {
+        "sampleRate": 48000,
+        "seconds": 3000,
+        "leqA": -40,
+        "leqC": -34,
+        "leqZ": -33,
+        "lafMax": -27,
+        "l10": -36,
+        "l50": -42,
+        "l90": -55,
+        "peak": -12,
+        "clippedSamples": 0,
+        "bands": [
+          {
+            "hz": 31.5,
+            "leq": -60
+          },
+          {
+            "hz": 63,
+            "leq": -45
+          },
+          {
+            "hz": 125,
+            "leq": -40
+          },
+          {
+            "hz": 250,
+            "leq": -42
+          },
+          {
+            "hz": 500,
+            "leq": -45
+          },
+          {
+            "hz": 1000,
+            "leq": -48
+          },
+          {
+            "hz": 2000,
+            "leq": -52
+          },
+          {
+            "hz": 4000,
+            "leq": -58
+          },
+          {
+            "hz": 8000,
+            "leq": -64
+          }
+        ],
+        "trace": {
+          "a": [
+            -41,
+            -40,
+            -39.5,
+            -40.2
+          ],
+          "c": [
+            -35,
+            -34,
+            -33.5,
+            -34.1
+          ]
+        }
+      },
+      "capture": {
+        "sampleRate": 48000,
+        "autoGainControl": false,
+        "noiseSuppression": false,
+        "echoCancellation": false,
+        "voiceIsolation": null,
+        "channelCount": 1,
+        "deviceLabel": "",
+        "browser": "Chrome 140 on Android"
+      },
+      "wallSeconds": 3000,
+      "clip": null,
+      "createdUtc": "2026-03-07T17:30:00.000Z",
+      "editedUtc": null
+    },
+    {
+      "id": "example-06",
+      "kind": "manual",
+      "startUtc": "2026-03-08T16:15:00.000Z",
+      "endUtc": "2026-03-08T16:35:00.000Z",
+      "timeZone": "America/Vancouver",
+      "utcOffsetMinutes": -420,
+      "durationSeconds": 1200,
+      "timesEstimated": true,
+      "clockCheck": null,
+      "category": "construction",
+      "place": "Bedroom",
+      "windows": "closed",
+      "sourceDescription": "the building site across the lane",
+      "effects": [],
+      "loudness": null,
+      "note": "Drilling. Written down after breakfast.",
+      "level": null,
+      "capture": null,
+      "wallSeconds": null,
+      "clip": null,
+      "createdUtc": "2026-03-08T16:35:00.000Z",
+      "editedUtc": null
+    },
+    {
+      "id": "example-07",
+      "kind": "measured",
+      "startUtc": "2026-03-10T19:30:00.000Z",
+      "endUtc": "2026-03-10T20:15:00.000Z",
+      "timeZone": "America/Vancouver",
+      "utcOffsetMinutes": -420,
+      "durationSeconds": 2700,
+      "timesEstimated": false,
+      "clockCheck": null,
+      "category": "construction",
+      "place": "Living room",
+      "windows": "closed",
+      "sourceDescription": "the building site across the lane",
+      "effects": [
+        "no-work"
+      ],
+      "loudness": null,
+      "note": "Pile driving at midday.",
+      "level": {
+        "sampleRate": 48000,
+        "seconds": 2700,
+        "leqA": -40,
+        "leqC": -34,
+        "leqZ": -33,
+        "lafMax": -27,
+        "l10": -36,
+        "l50": -42,
+        "l90": -55,
+        "peak": -12,
+        "clippedSamples": 0,
+        "bands": [
+          {
+            "hz": 31.5,
+            "leq": -60
+          },
+          {
+            "hz": 63,
+            "leq": -45
+          },
+          {
+            "hz": 125,
+            "leq": -40
+          },
+          {
+            "hz": 250,
+            "leq": -42
+          },
+          {
+            "hz": 500,
+            "leq": -45
+          },
+          {
+            "hz": 1000,
+            "leq": -48
+          },
+          {
+            "hz": 2000,
+            "leq": -52
+          },
+          {
+            "hz": 4000,
+            "leq": -58
+          },
+          {
+            "hz": 8000,
+            "leq": -64
+          }
+        ],
+        "trace": {
+          "a": [
+            -41,
+            -40,
+            -39.5,
+            -40.2
+          ],
+          "c": [
+            -35,
+            -34,
+            -33.5,
+            -34.1
+          ]
+        }
+      },
+      "capture": {
+        "sampleRate": 48000,
+        "autoGainControl": false,
+        "noiseSuppression": false,
+        "echoCancellation": false,
+        "voiceIsolation": null,
+        "channelCount": 1,
+        "deviceLabel": "",
+        "browser": "Chrome 140 on Android"
+      },
+      "wallSeconds": 2700,
+      "clip": null,
+      "createdUtc": "2026-03-10T20:15:00.000Z",
+      "editedUtc": null
+    },
+    {
+      "id": "example-08",
+      "kind": "measured",
+      "startUtc": "2026-03-12T05:40:00.000Z",
+      "endUtc": "2026-03-12T06:35:00.000Z",
+      "timeZone": "America/Vancouver",
+      "utcOffsetMinutes": -420,
+      "durationSeconds": 3300,
+      "timesEstimated": false,
+      "clockCheck": null,
+      "category": "music",
+      "place": "Bedroom",
+      "windows": "closed",
+      "sourceDescription": "the unit below",
+      "effects": [],
+      "loudness": 3,
+      "note": "",
+      "level": {
+        "sampleRate": 48000,
+        "seconds": 3300,
+        "leqA": -47,
+        "leqC": -33,
+        "leqZ": -33,
+        "lafMax": -40,
+        "l10": -36,
+        "l50": -42,
+        "l90": -55,
+        "peak": -12,
+        "clippedSamples": 0,
+        "bands": [
+          {
+            "hz": 31.5,
+            "leq": -60
+          },
+          {
+            "hz": 63,
+            "leq": -45
+          },
+          {
+            "hz": 125,
+            "leq": -40
+          },
+          {
+            "hz": 250,
+            "leq": -42
+          },
+          {
+            "hz": 500,
+            "leq": -45
+          },
+          {
+            "hz": 1000,
+            "leq": -48
+          },
+          {
+            "hz": 2000,
+            "leq": -52
+          },
+          {
+            "hz": 4000,
+            "leq": -58
+          },
+          {
+            "hz": 8000,
+            "leq": -64
+          }
+        ],
+        "trace": {
+          "a": [
+            -41,
+            -40,
+            -39.5,
+            -40.2
+          ],
+          "c": [
+            -35,
+            -34,
+            -33.5,
+            -34.1
+          ]
+        }
+      },
+      "capture": {
+        "sampleRate": 48000,
+        "autoGainControl": false,
+        "noiseSuppression": false,
+        "echoCancellation": false,
+        "voiceIsolation": null,
+        "channelCount": 1,
+        "deviceLabel": "",
+        "browser": "Chrome 140 on Android"
+      },
+      "wallSeconds": 3300,
+      "clip": null,
+      "createdUtc": "2026-03-12T06:35:00.000Z",
+      "editedUtc": null
+    },
+    {
+      "id": "example-09",
+      "kind": "measured",
+      "startUtc": "2026-03-14T08:10:00.000Z",
+      "endUtc": "2026-03-14T08:35:00.000Z",
+      "timeZone": "America/Vancouver",
+      "utcOffsetMinutes": -420,
+      "durationSeconds": 1500,
+      "timesEstimated": false,
+      "clockCheck": null,
+      "category": "voices",
+      "place": "Bedroom",
+      "windows": "open",
+      "sourceDescription": "the bar patio on the corner",
+      "effects": [],
+      "loudness": null,
+      "note": "Shouting on the patio.",
+      "level": {
+        "sampleRate": 48000,
+        "seconds": 1500,
+        "leqA": -36,
+        "leqC": -34,
+        "leqZ": -33,
+        "lafMax": -22,
+        "l10": -36,
+        "l50": -42,
+        "l90": -55,
+        "peak": -12,
+        "clippedSamples": 0,
+        "bands": [
+          {
+            "hz": 31.5,
+            "leq": -60
+          },
+          {
+            "hz": 63,
+            "leq": -45
+          },
+          {
+            "hz": 125,
+            "leq": -40
+          },
+          {
+            "hz": 250,
+            "leq": -42
+          },
+          {
+            "hz": 500,
+            "leq": -45
+          },
+          {
+            "hz": 1000,
+            "leq": -48
+          },
+          {
+            "hz": 2000,
+            "leq": -52
+          },
+          {
+            "hz": 4000,
+            "leq": -58
+          },
+          {
+            "hz": 8000,
+            "leq": -64
+          }
+        ],
+        "trace": {
+          "a": [
+            -41,
+            -40,
+            -39.5,
+            -40.2
+          ],
+          "c": [
+            -35,
+            -34,
+            -33.5,
+            -34.1
+          ]
+        }
+      },
+      "capture": {
+        "sampleRate": 48000,
+        "autoGainControl": false,
+        "noiseSuppression": false,
+        "echoCancellation": false,
+        "voiceIsolation": null,
+        "channelCount": 1,
+        "deviceLabel": "",
+        "browser": "Chrome 140 on Android"
+      },
+      "wallSeconds": 1500,
+      "clip": null,
+      "createdUtc": "2026-03-14T08:35:00.000Z",
+      "editedUtc": null
+    },
+    {
+      "id": "example-10",
+      "kind": "measured",
+      "startUtc": "2026-03-16T13:05:00.000Z",
+      "endUtc": "2026-03-16T13:45:00.000Z",
+      "timeZone": "America/Vancouver",
+      "utcOffsetMinutes": -420,
+      "durationSeconds": 2400,
+      "timesEstimated": false,
+      "clockCheck": null,
+      "category": "construction",
+      "place": "Bedroom",
+      "windows": "closed",
+      "sourceDescription": "the building site across the lane",
+      "effects": [
+        "woke"
+      ],
+      "loudness": null,
+      "note": "Truck idling, then the saw.",
+      "level": {
+        "sampleRate": 48000,
+        "seconds": 2400,
+        "leqA": -40,
+        "leqC": -34,
+        "leqZ": -33,
+        "lafMax": -27,
+        "l10": -36,
+        "l50": -42,
+        "l90": -55,
+        "peak": -12,
+        "clippedSamples": 0,
+        "bands": [
+          {
+            "hz": 31.5,
+            "leq": -60
+          },
+          {
+            "hz": 63,
+            "leq": -45
+          },
+          {
+            "hz": 125,
+            "leq": -40
+          },
+          {
+            "hz": 250,
+            "leq": -42
+          },
+          {
+            "hz": 500,
+            "leq": -45
+          },
+          {
+            "hz": 1000,
+            "leq": -48
+          },
+          {
+            "hz": 2000,
+            "leq": -52
+          },
+          {
+            "hz": 4000,
+            "leq": -58
+          },
+          {
+            "hz": 8000,
+            "leq": -64
+          }
+        ],
+        "trace": {
+          "a": [
+            -41,
+            -40,
+            -39.5,
+            -40.2
+          ],
+          "c": [
+            -35,
+            -34,
+            -33.5,
+            -34.1
+          ]
+        }
+      },
+      "capture": {
+        "sampleRate": 48000,
+        "autoGainControl": false,
+        "noiseSuppression": false,
+        "echoCancellation": false,
+        "voiceIsolation": null,
+        "channelCount": 1,
+        "deviceLabel": "",
+        "browser": "Chrome 140 on Android"
+      },
+      "wallSeconds": 2400,
+      "clip": null,
+      "createdUtc": "2026-03-16T13:45:00.000Z",
+      "editedUtc": null
+    },
+    {
+      "id": "example-11",
+      "kind": "measured",
+      "startUtc": "2026-03-17T13:10:00.000Z",
+      "endUtc": "2026-03-17T13:22:00.000Z",
+      "timeZone": "America/Vancouver",
+      "utcOffsetMinutes": -420,
+      "durationSeconds": 720,
+      "timesEstimated": false,
+      "clockCheck": null,
+      "category": "construction",
+      "place": "Bedroom",
+      "windows": "closed",
+      "sourceDescription": "the building site across the lane",
+      "effects": [],
+      "loudness": null,
+      "note": "Logged on the tablet.",
+      "level": {
+        "sampleRate": 48000,
+        "seconds": 720,
+        "leqA": -40,
+        "leqC": -34,
+        "leqZ": -33,
+        "lafMax": -27,
+        "l10": -36,
+        "l50": -42,
+        "l90": -55,
+        "peak": -12,
+        "clippedSamples": 0,
+        "bands": [
+          {
+            "hz": 31.5,
+            "leq": -60
+          },
+          {
+            "hz": 63,
+            "leq": -45
+          },
+          {
+            "hz": 125,
+            "leq": -40
+          },
+          {
+            "hz": 250,
+            "leq": -42
+          },
+          {
+            "hz": 500,
+            "leq": -45
+          },
+          {
+            "hz": 1000,
+            "leq": -48
+          },
+          {
+            "hz": 2000,
+            "leq": -52
+          },
+          {
+            "hz": 4000,
+            "leq": -58
+          },
+          {
+            "hz": 8000,
+            "leq": -64
+          }
+        ],
+        "trace": {
+          "a": [
+            -41,
+            -40,
+            -39.5,
+            -40.2
+          ],
+          "c": [
+            -35,
+            -34,
+            -33.5,
+            -34.1
+          ]
+        }
+      },
+      "capture": {
+        "sampleRate": 48000,
+        "autoGainControl": true,
+        "noiseSuppression": false,
+        "echoCancellation": false,
+        "voiceIsolation": null,
+        "channelCount": 1,
+        "deviceLabel": "",
+        "browser": "Chrome 140 on Android"
+      },
+      "wallSeconds": 720,
+      "clip": null,
+      "createdUtc": "2026-03-17T13:22:00.000Z",
+      "editedUtc": null
+    },
+    {
+      "id": "example-12",
+      "kind": "measured",
+      "startUtc": "2026-03-22T06:30:00.000Z",
+      "endUtc": "2026-03-22T08:05:00.000Z",
+      "timeZone": "America/Vancouver",
+      "utcOffsetMinutes": -420,
+      "durationSeconds": 5700,
+      "timesEstimated": false,
+      "clockCheck": null,
+      "category": "music",
+      "place": "Bedroom",
+      "windows": "closed",
+      "sourceDescription": "the unit below",
+      "effects": [
+        "no-sleep"
+      ],
+      "loudness": 4,
+      "note": "",
+      "level": {
+        "sampleRate": 48000,
+        "seconds": 5700,
+        "leqA": -44,
+        "leqC": -27,
+        "leqZ": -33,
+        "lafMax": -37,
+        "l10": -36,
+        "l50": -42,
+        "l90": -55,
+        "peak": -12,
+        "clippedSamples": 0,
+        "bands": [
+          {
+            "hz": 31.5,
+            "leq": -60
+          },
+          {
+            "hz": 63,
+            "leq": -45
+          },
+          {
+            "hz": 125,
+            "leq": -40
+          },
+          {
+            "hz": 250,
+            "leq": -42
+          },
+          {
+            "hz": 500,
+            "leq": -45
+          },
+          {
+            "hz": 1000,
+            "leq": -48
+          },
+          {
+            "hz": 2000,
+            "leq": -52
+          },
+          {
+            "hz": 4000,
+            "leq": -58
+          },
+          {
+            "hz": 8000,
+            "leq": -64
+          }
+        ],
+        "trace": {
+          "a": [
+            -41,
+            -40,
+            -39.5,
+            -40.2
+          ],
+          "c": [
+            -35,
+            -34,
+            -33.5,
+            -34.1
+          ]
+        }
+      },
+      "capture": {
+        "sampleRate": 48000,
+        "autoGainControl": false,
+        "noiseSuppression": false,
+        "echoCancellation": false,
+        "voiceIsolation": null,
+        "channelCount": 1,
+        "deviceLabel": "",
+        "browser": "Chrome 140 on Android"
+      },
+      "wallSeconds": 5700,
+      "clip": null,
+      "createdUtc": "2026-03-22T08:05:00.000Z",
+      "editedUtc": null
+    },
+    {
+      "id": "example-13",
+      "kind": "measured",
+      "startUtc": "2026-03-24T13:00:00.000Z",
+      "endUtc": "2026-03-24T14:00:00.000Z",
+      "timeZone": "America/Vancouver",
+      "utcOffsetMinutes": -420,
+      "durationSeconds": 3600,
+      "timesEstimated": false,
+      "clockCheck": null,
+      "category": "construction",
+      "place": "Bedroom",
+      "windows": "closed",
+      "sourceDescription": "the building site across the lane",
+      "effects": [
+        "woke"
+      ],
+      "loudness": null,
+      "note": "From 6 sharp.",
+      "level": {
+        "sampleRate": 48000,
+        "seconds": 3600,
+        "leqA": -40,
+        "leqC": -34,
+        "leqZ": -33,
+        "lafMax": -27,
+        "l10": -36,
+        "l50": -42,
+        "l90": -55,
+        "peak": -12,
+        "clippedSamples": 0,
+        "bands": [
+          {
+            "hz": 31.5,
+            "leq": -60
+          },
+          {
+            "hz": 63,
+            "leq": -45
+          },
+          {
+            "hz": 125,
+            "leq": -40
+          },
+          {
+            "hz": 250,
+            "leq": -42
+          },
+          {
+            "hz": 500,
+            "leq": -45
+          },
+          {
+            "hz": 1000,
+            "leq": -48
+          },
+          {
+            "hz": 2000,
+            "leq": -52
+          },
+          {
+            "hz": 4000,
+            "leq": -58
+          },
+          {
+            "hz": 8000,
+            "leq": -64
+          }
+        ],
+        "trace": {
+          "a": [
+            -41,
+            -40,
+            -39.5,
+            -40.2
+          ],
+          "c": [
+            -35,
+            -34,
+            -33.5,
+            -34.1
+          ]
+        }
+      },
+      "capture": {
+        "sampleRate": 48000,
+        "autoGainControl": false,
+        "noiseSuppression": false,
+        "echoCancellation": false,
+        "voiceIsolation": null,
+        "channelCount": 1,
+        "deviceLabel": "",
+        "browser": "Chrome 140 on Android"
+      },
+      "wallSeconds": 3600,
+      "clip": null,
+      "createdUtc": "2026-03-24T14:00:00.000Z",
+      "editedUtc": null
+    },
+    {
+      "id": "example-14",
+      "kind": "manual",
+      "startUtc": "2026-03-28T21:00:00.000Z",
+      "endUtc": "2026-03-28T21:15:00.000Z",
+      "timeZone": "America/Vancouver",
+      "utcOffsetMinutes": -420,
+      "durationSeconds": 900,
+      "timesEstimated": true,
+      "clockCheck": null,
+      "category": "animals",
+      "place": "Bedroom",
+      "windows": "closed",
+      "sourceDescription": "",
+      "effects": [],
+      "loudness": null,
+      "note": "Dog barking in the yard next door.",
+      "level": null,
+      "capture": null,
+      "wallSeconds": null,
+      "clip": null,
+      "createdUtc": "2026-03-28T21:15:00.000Z",
+      "editedUtc": null
+    }
+  ],
+  "baselines": [
+    {
+      "id": "example-baseline",
+      "startUtc": "2026-03-01T13:50:00.000Z",
+      "timeZone": "America/Vancouver",
+      "utcOffsetMinutes": -480,
+      "place": "Bedroom",
+      "windows": "closed",
+      "level": {
+        "sampleRate": 48000,
+        "seconds": 30,
+        "leqA": -58,
+        "leqC": -50,
+        "leqZ": -49,
+        "lafMax": -52,
+        "l10": -56,
+        "l50": -58,
+        "l90": -60,
+        "peak": -12,
+        "clippedSamples": 0,
+        "bands": [
+          {
+            "hz": 31.5,
+            "leq": -60
+          },
+          {
+            "hz": 63,
+            "leq": -45
+          },
+          {
+            "hz": 125,
+            "leq": -40
+          },
+          {
+            "hz": 250,
+            "leq": -42
+          },
+          {
+            "hz": 500,
+            "leq": -45
+          },
+          {
+            "hz": 1000,
+            "leq": -48
+          },
+          {
+            "hz": 2000,
+            "leq": -52
+          },
+          {
+            "hz": 4000,
+            "leq": -58
+          },
+          {
+            "hz": 8000,
+            "leq": -64
+          }
+        ],
+        "trace": {
+          "a": [
+            -41,
+            -40,
+            -39.5,
+            -40.2
+          ],
+          "c": [
+            -35,
+            -34,
+            -33.5,
+            -34.1
+          ]
+        }
+      },
+      "capture": {
+        "sampleRate": 48000,
+        "autoGainControl": false,
+        "noiseSuppression": false,
+        "echoCancellation": false,
+        "voiceIsolation": null,
+        "channelCount": 1,
+        "deviceLabel": "",
+        "browser": "Chrome 140 on Android"
+      }
+    }
+  ],
+  "calibration": null
+}

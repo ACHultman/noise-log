@@ -1,0 +1,44 @@
+name: Release
+
+# Runs when a GitHub Release is published for a vX.Y.Z tag.
+#   1. Refuses a tag that disagrees with package.json.
+#   2. Runs the same checks as CI, on the tagged commit.
+#   3. Attaches the built site as a zip, so a release can be self-hosted
+#      or read without building, and the example log.
+# Nothing is published to npm.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.event.release.tag_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.release.tag_name }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: The tag is the version in package.json
+        run: test "v$(node -p "require('./package.json').version")" = "$TAG"
+      - run: npm ci
+      - run: npm run check
+      - name: Zip the built site
+        run: |
+          cd dist
+          zip -r -X "../noise-log-site-$TAG.zip" .
+          cd ..
+          shasum -a 256 "noise-log-site-$TAG.zip" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Attach to the release
+        run: gh release upload "$TAG" "noise-log-site-$TAG.zip" examples/sample-log.json --clobber

@@ -1,0 +1,8 @@
+dist
+dist-mcp
+node_modules
+package-lock.json
+test-results
+playwright-report
+CHANGELOG.md
+examples
