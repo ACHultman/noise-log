@@ -1,0 +1,44 @@
+// The crowd map's backend. NOT DEPLOYED. No Cloudflare account, database or
+// hostname exists for it. `wrangler dev --local` and the tests run it on this
+// machine with a local SQLite file and no network.
+//
+// Switching it on is described in docs/crowd-map-proposal.md and needs the
+// owner's decision first. The values below are the safe ones: collection off,
+// no area open.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "noise-log-crowd",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  // No invocation logs, no traces, nothing sent to a log service. Cloudflare
+  // turns Workers Logs on for new Workers unless told otherwise, and those
+  // logs can hold the client IP address.
+  "observability": {
+    "enabled": false,
+    "logs": { "enabled": false, "invocation_logs": false },
+    "traces": { "enabled": false }
+  },
+  "logpush": false,
+  "vars": {
+    // "true" accepts contributions. Anything else refuses them; deletion still works.
+    "ACCEPTING": "false",
+    // Local areas contributions are accepted for, separated by "|". Empty: none.
+    "PILOT_AREAS": "",
+    // The one web origin allowed to send. The site's origin, with no path.
+    "ALLOWED_ORIGIN": "https://achultman.github.io"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "noise-log-crowd",
+      // A placeholder. Local development ignores it; a deploy with it fails, which is intended.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "triggers": {
+    // Once a day, 10:17 UTC (the small hours in Vancouver): expire what is due and publish closed months.
+    "crons": ["17 10 * * *"]
+  }
+}

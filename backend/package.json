@@ -1,0 +1,26 @@
+{
+  "name": "noise-log-crowd-backend",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The crowd map's backend: a Cloudflare Worker and a D1 database. Built and tested locally. Not deployed anywhere.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "wrangler dev --local --port 47615",
+    "migrate:local": "wrangler d1 migrations apply noise-log-crowd --local",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261223.1",
+    "esbuild": "^0.28.0",
+    "miniflare": "^5.20261217.1",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

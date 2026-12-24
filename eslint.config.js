@@ -2,7 +2,20 @@ import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['dist', 'dist-mcp', 'node_modules', 'test-results', 'playwright-report'] },
+  {
+    // backend/ has its own dependencies and is linted by its own CI job with eslint.backend.config.js.
+    ignores: [
+      'dist',
+      'dist-crowd',
+      'dist-mcp',
+      'node_modules',
+      'test-results',
+      'playwright-report',
+      'backend',
+      'src/app/crowd/areas-geo.ts',
+      'src/app/crowd/demo-cells.ts',
+    ],
+  },
   js.configs.recommended,
   {
     files: ['**/*.ts'],
