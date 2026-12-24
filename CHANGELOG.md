@@ -2,6 +2,20 @@
 
 This project follows [Semantic Versioning](https://semver.org). Dates are YYYY-MM-DD.
 
+## Unreleased
+
+### Crowd map: built, not switched on
+
+Nothing here changes what the released app does, except for one new screen that shows invented figures. No backend is hosted and nothing is collected.
+
+- A proposal for an opt-in shared map, with a draft privacy policy and retention schedule: `docs/crowd-map-proposal.md`.
+- A map screen, `#/map`: a list of the 22 local areas with a secondary map. In the released build it shows bundled synthetic figures under "Demo data. Collection is not switched on." and makes no request.
+- A crowd record format, far coarser than the contribution record, with no level, date or hour: `src/core/crowd/`.
+- A backend (Cloudflare Worker and D1 schema) in `backend/`, tested locally, never deployed, with an attack suite and its recorded results.
+- Consent, sharing and deletion screens that exist only in a build made with `NOISE_LOG_CROWD_ORIGIN`, which no workflow sets. A test builds the app both ways and checks the released one has no such code and an unchanged Content Security Policy.
+- A simulation of invented households in `sim/`, and its results in `docs/crowd-map-simulation.md`.
+- City of Vancouver local area boundaries and 2016 census counts in `data/vancouver/`, under the Open Government Licence – Vancouver.
+
 ## 0.1.0 - 2026-12-24
 
 First release.

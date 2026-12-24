@@ -6,7 +6,7 @@ Everything in this repository was built and tested on a desktop. The audio that 
 
 ## What the tests cover
 
-**Unit tests** (`npm test`, vitest, 214 tests):
+**Unit tests** (`npm test`, vitest, 243 tests):
 
 - the weighting filters against the IEC 61672-1 curve at eight sample rates;
 - Leq, fast maximum, percentiles, octave bands, DC removal and clipping on sines, bursts, steps, white and pink noise;
@@ -17,6 +17,8 @@ Everything in this repository was built and tested on a desktop. The audio that 
 - the report: figures, wording, escaping of everything typed, method before figures, clips listed and not embedded, no absolute level without a calibration;
 - the contribution record: exactly the documented fields and nothing typed by the user;
 - the MCP server, in memory and as a compiled child process over stdio, in both protocol eras.
+- the crowd record, the pseudonyms, the published figures and their thresholds, and the app's bookkeeping of what it has shared;
+- the build switch: the app is built with and without a backend address, and the released build must contain no sending code, an unchanged policy and the demo banner.
 
 **Browser tests** (`npm run e2e`, Playwright, Chromium, Firefox and WebKit at phone size):
 
@@ -34,6 +36,13 @@ Everything in this repository was built and tested on a desktop. The audio that 
 - Every test fails on any console error, any Content Security Policy violation, or any request to another origin.
 
 **One Chromium-only test** uses the real `getUserMedia` with Chromium's fake capture device playing a WAV file. It is the only test in which the constraints reach a browser and the browser's own `getSettings()` answer comes back. It still is not a microphone.
+
+**The crowd map**, which is built and not switched on ([crowd-map-proposal.md](crowd-map-proposal.md)):
+
+- The demo map screen runs in all three engines under the same rule as everything else: any request to another origin fails the test. It is also opened on the deployed site after each deploy.
+- One Chromium project (`chromium-crowd`) runs the app built **with** a backend address, against a pretend backend inside the browser. It checks that nothing is requested before consent, that only the four documented requests exist, that the bytes sent are the bytes previewed and pass the backend's own parser, and that deletion and withdrawal work. The released app is not built this way.
+- The backend's own tests (`cd backend && npm run check`) run the Worker in Cloudflare's local runtime with a local SQLite file: schema, 1,800 fuzzed requests, rate limits, deletion and expiry, publication thresholds, the estimator against the simulation's known truth, and ten attacks with their recorded outcomes.
+- None of this has run on Cloudflare, on a phone, or with a real contributor.
 
 **The deployed site** is checked by `npm run check:deployed` after each deploy: pages and assets load, the policy and manifest are as built, and the commit matches.
 

@@ -77,9 +77,21 @@ One thing to know: the server sends nothing anywhere, but the assistant you conn
 
 To try it without a phone, point it at [examples/sample-log.json](examples/sample-log.json), which is invented.
 
-## A shared map, maybe, later
+## Crowd map: built, not switched on
 
-The entry format can be reduced to a coarse record with no audio, no text and no address: hour, area, kind, duration bucket, relative level. The Report screen has a preview of exactly that. Nothing is collected. [docs/crowd-map.md](docs/crowd-map.md) is a design note on what would have to be true before anything was.
+An opt-in shared map of what people log, by neighbourhood, has been designed and built in this repository. **It is not running. Nothing is collected, from anyone, and no data exists.** The released app is built without a backend address, so it contains no code that could send an entry, and "nothing leaves your device" is as true as it was.
+
+What is in the repository:
+
+- **[docs/crowd-map-proposal.md](docs/crowd-map-proposal.md)**: the design, with reasons and rejected alternatives. What would be collected and how identifiable it is, the consent screen word for word, what abuse can and cannot be stopped without accounts, what the statistics can honestly say, the law, hosting, a pilot plan, and the decisions that have to be made before anything is switched on. With it: a [draft privacy policy](docs/crowd-map-privacy-policy.md), a [draft retention schedule](docs/crowd-map-retention.md) and the [simulation results](docs/crowd-map-simulation.md).
+- **The map screen** (Report, then "A demo of a shared map"). In the released app it shows invented figures under the heading "Demo data. Collection is not switched on." It makes no request.
+- **A backend** in [backend/](backend/): a Cloudflare Worker and a D1 schema, with tests that run it on your machine and an attack suite that records what it stops and what it does not. It has never been deployed and no hosted project exists for it.
+- **The sharing screens** (consent, choose entries, see the exact bytes, send, delete). They are compiled into the app only when it is built with a backend address, which no build in this repository's CI does. [test/unit/crowd-build.test.ts](test/unit/crowd-build.test.ts) builds the app both ways and checks.
+- **A simulation** in [sim/](sim/) of invented households, used to decide what to publish and how to word it.
+
+The record that would be shared is much coarser than the preview on the Report screen: a month, weekday or weekend, a part of the day, a kind, one of three lengths, and whether it was measured. No level, no date, no hour.
+
+[docs/crowd-map.md](docs/crowd-map.md) is the earlier design note that the proposal answers.
 
 ## Prior art
 
@@ -94,6 +106,9 @@ npm run check        # lint, types, unit tests, build
 npm run e2e          # Playwright in Chromium, Firefox and WebKit
 npm run dsp-report   # filter error against the standard curve
 npm run pedant       # audit the MCP server
+
+cd backend && npm ci && npm run check   # the crowd map's backend, locally; nothing is deployed
+node sim/run.ts      # the crowd map simulation; rewrites docs/crowd-map-simulation.md
 ```
 
 Node 22 or later. TypeScript, Vite, no framework. The runtime dependencies are the MCP SDK and zod, used only by the server; the web app has none.
