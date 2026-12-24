@@ -1,0 +1,138 @@
+{
+ "source": {
+  "url": "https://webtransfer.vancouver.ca/opendata/csv/CensusLocalAreaProfiles2016.csv",
+  "retrievedVia": "https://web.archive.org/web/20260804225020id_/https://webtransfer.vancouver.ca/opendata/csv/CensusLocalAreaProfiles2016.csv",
+  "retrievedViaNote": "Internet Archive capture of 2026-08-04 of the City of Vancouver file (origin returned HTTP 403 to automated requests); origin Last-Modified 2018-04-10",
+  "datasetId": "census-local-area-profiles-2016",
+  "datasetPage": "https://opendata.vancouver.ca/explore/dataset/census-local-area-profiles-2016/information/",
+  "censusYear": 2016,
+  "licence": "Open Government Licence – Vancouver",
+  "licenceUrl": "https://opendata.vancouver.ca/pages/licence/",
+  "attribution": "Contains information licensed under the Open Government Licence – Vancouver. Data: Statistics Canada, Census 2016, custom order for City of Vancouver Local Areas.",
+  "retrieved": "2026-12-24",
+  "populationVariable": "ID 1: Total - Age groups and average age of the population - 100% data",
+  "householdsVariable": "ID 150: Total - Private households by household size - 100% data",
+  "notes": "Statistics Canada random rounding to multiples of 5; area values do not sum exactly to the city total. Census column \"Arbutus-Ridge\" mapped to boundary name \"Arbutus Ridge\". Local areas include Musqueam 2 reserve, which the Vancouver CSD total excludes.",
+  "cityTotal": {
+   "name": "Vancouver CSD",
+   "population": 631485,
+   "households": 283915
+  },
+  "sumOfAreas": {
+   "population": 633135,
+   "households": 284485
+  }
+ },
+ "areas": [
+  {
+   "name": "Arbutus Ridge",
+   "population": 15295,
+   "households": 6065
+  },
+  {
+   "name": "Downtown",
+   "population": 62030,
+   "households": 35050
+  },
+  {
+   "name": "Dunbar-Southlands",
+   "population": 21425,
+   "households": 7565
+  },
+  {
+   "name": "Fairview",
+   "population": 33620,
+   "households": 19540
+  },
+  {
+   "name": "Grandview-Woodland",
+   "population": 29175,
+   "households": 14975
+  },
+  {
+   "name": "Hastings-Sunrise",
+   "population": 34575,
+   "households": 12785
+  },
+  {
+   "name": "Kensington-Cedar Cottage",
+   "population": 49325,
+   "households": 17870
+  },
+  {
+   "name": "Kerrisdale",
+   "population": 13975,
+   "households": 5530
+  },
+  {
+   "name": "Killarney",
+   "population": 29325,
+   "households": 10660
+  },
+  {
+   "name": "Kitsilano",
+   "population": 43045,
+   "households": 22870
+  },
+  {
+   "name": "Marpole",
+   "population": 24460,
+   "households": 10875
+  },
+  {
+   "name": "Mount Pleasant",
+   "population": 32955,
+   "households": 17990
+  },
+  {
+   "name": "Oakridge",
+   "population": 13030,
+   "households": 4975
+  },
+  {
+   "name": "Renfrew-Collingwood",
+   "population": 51530,
+   "households": 18875
+  },
+  {
+   "name": "Riley Park",
+   "population": 22555,
+   "households": 8835
+  },
+  {
+   "name": "Shaughnessy",
+   "population": 8430,
+   "households": 2935
+  },
+  {
+   "name": "South Cambie",
+   "population": 7970,
+   "households": 3130
+  },
+  {
+   "name": "Strathcona",
+   "population": 12585,
+   "households": 5855
+  },
+  {
+   "name": "Sunset",
+   "population": 36500,
+   "households": 11705
+  },
+  {
+   "name": "Victoria-Fraserview",
+   "population": 31065,
+   "households": 10150
+  },
+  {
+   "name": "West End",
+   "population": 47200,
+   "households": 30870
+  },
+  {
+   "name": "West Point Grey",
+   "population": 13065,
+   "households": 5380
+  }
+ ]
+}

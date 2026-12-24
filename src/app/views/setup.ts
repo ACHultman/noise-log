@@ -32,6 +32,10 @@ import {
   uuid,
 } from '../ui.ts';
 
+// Set when the app is built (vite.config.ts). The released build has the literal `false` here,
+// so the bundler drops the other branch and the code it would have loaded.
+declare const __CROWD_ON__: boolean;
+
 const BASELINE_SECONDS = 30;
 const CHECK_SECONDS = 5;
 const CALIBRATION_SECONDS = 10;
@@ -538,10 +542,29 @@ export async function setupView(main: HTMLElement): Promise<Cleanup | undefined>
           onclick: () => {
             void confirmDialog(
               'Delete everything?',
-              'Every entry, clip, baseline and setting on this device is removed for good. Backups you downloaded are not touched.',
+              `Every entry, clip, baseline and setting on this device is removed for good. Backups you downloaded are not touched.${
+                __CROWD_ON__ ? ' Records you shared to the map are deleted from it first.' : ''
+              }`,
               'Delete everything',
             ).then(async (yes) => {
               if (!yes) return;
+              if (__CROWD_ON__) {
+                // What was shared has to be withdrawn first: afterwards this device cannot prove it was its own.
+                const problem = await (await import('./crowd.ts')).withdrawEverything();
+                if (problem !== null) {
+                  announce(`Nothing was deleted. ${problem}`);
+                  document
+                    .getElementById('delete-all')
+                    ?.after(
+                      errorCard(
+                        new Error(
+                          `Nothing was deleted, because the records you shared to the map could not be withdrawn first. ${problem}`,
+                        ),
+                      ),
+                    );
+                  return;
+                }
+              }
               await deleteEverything();
               announce('Everything deleted.');
               location.hash = '#/';

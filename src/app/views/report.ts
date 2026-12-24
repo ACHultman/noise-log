@@ -25,6 +25,10 @@ import type { Cleanup } from '../main.ts';
 import reportCss from '../report.css?raw';
 import { APP_VERSION, confirmDialog, errorCard, field, offsetMinutesAt } from '../ui.ts';
 
+// Set when the app is built (vite.config.ts). The released build has the literal `false` here,
+// so the bundler drops the other branch and the code it would have loaded.
+declare const __CROWD_ON__: boolean;
+
 export async function reportView(main: HTMLElement): Promise<Cleanup | undefined> {
   const [incidents, baselines, calibration, settings] = await Promise.all([
     listIncidents(),
@@ -346,12 +350,23 @@ export async function reportView(main: HTMLElement): Promise<Cleanup | undefined
         picker,
       ),
       status,
-      h(
-        'p',
-        { class: 'small' },
-        h('a', { href: '#/share' }, 'See what a record would contain if it were ever shared'),
-        '. Nothing is.',
-      ),
+      __CROWD_ON__
+        ? h(
+            'p',
+            { class: 'small' },
+            h('a', { href: '#/share' }, 'Share entries to the neighbourhood map'),
+            '. Optional, and nothing is sent unless you choose it. ',
+            h('a', { href: '#/map' }, 'See the shared map'),
+            '.',
+          )
+        : h(
+            'p',
+            { class: 'small' },
+            h('a', { href: '#/share' }, 'See what a record would contain if it were ever shared'),
+            '. Nothing is. ',
+            h('a', { href: '#/map' }, 'A demo of a shared map, with invented figures'),
+            '.',
+          ),
       h('h2', {}, 'Preview'),
     ),
     frame,

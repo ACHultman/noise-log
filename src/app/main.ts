@@ -8,10 +8,15 @@ import { entriesView } from './views/entries.ts';
 import { entryView } from './views/entry.ts';
 import { logView } from './views/log.ts';
 import { manualView } from './views/manual.ts';
+import { mapView } from './views/map.ts';
 import { reportView } from './views/report.ts';
 import { rulesView } from './views/rules.ts';
 import { setupView } from './views/setup.ts';
 import { shareView } from './views/share.ts';
+
+// Set when the app is built (vite.config.ts). The released build has the literal `false` here,
+// so the bundler drops the other branch and the code it would have loaded.
+declare const __CROWD_ON__: boolean;
 
 export type Cleanup = () => void;
 export type View = (main: HTMLElement, arg: string) => Promise<Cleanup | undefined>;
@@ -22,12 +27,21 @@ const ROUTES: { pattern: RegExp; tab: string; title: string; view: View }[] = [
   { pattern: /^\/entry\/([A-Za-z0-9_-]+)$/, tab: 'entries', title: 'Entry', view: entryView },
   { pattern: /^\/new$/, tab: 'entries', title: 'Add an entry from memory', view: manualView },
   { pattern: /^\/report$/, tab: 'report', title: 'Report', view: reportView },
-  {
-    pattern: /^\/share$/,
-    tab: 'report',
-    title: 'What a shared record would contain',
-    view: shareView,
-  },
+  // Only a build made with a backend has the sharing screen; the released build keeps the preview.
+  __CROWD_ON__
+    ? {
+        pattern: /^\/share$/,
+        tab: 'report',
+        title: 'Share entries to the map',
+        view: async (main) => (await import('./views/crowd.ts')).crowdView(main),
+      }
+    : {
+        pattern: /^\/share$/,
+        tab: 'report',
+        title: 'What a shared record would contain',
+        view: shareView,
+      },
+  { pattern: /^\/map$/, tab: 'report', title: 'Shared map', view: mapView },
   { pattern: /^\/rules$/, tab: 'rules', title: 'Rules', view: rulesView },
   { pattern: /^\/setup$/, tab: 'setup', title: 'Setup', view: setupView },
 ];
