@@ -40,6 +40,7 @@ Everything in this repository was built and tested on a desktop. The audio that 
 ## Limits of the browser tests
 
 - The other engines replace `getUserMedia` with a synthesised stream, because Firefox and WebKit have no fake device that plays a known file. So in those engines the constraints are checked as "asked for", not as "honoured".
+- On the CI machines, which have no sound hardware, Firefox needs a null audio device (PulseAudio) before it will run an AudioContext. Chromium and WebKit do not.
 - Playwright's WebKit is not iOS Safari. It has no audio session, no screen lock and no Home Screen mode.
 - The keyboard test is skipped on WebKit, where tabbing to buttons depends on a system setting.
 - Wake lock, backgrounding, incoming calls and storage eviction cannot be exercised in these tests.
