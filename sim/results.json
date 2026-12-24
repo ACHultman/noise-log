@@ -1,0 +1,1387 @@
+{
+  "note": "Every figure comes from invented households. See sim/model.ts for the assumptions.",
+  "constants": {
+    "K": 5,
+    "AREA_MIN": 20,
+    "TRIM": 0.2,
+    "perMonthCap": 60
+  },
+  "parameters": {
+    "assumed": {
+      "areas": 22,
+      "households": 1500,
+      "rateMedian": 1.5,
+      "rateSpread": 0.6,
+      "exposureSpread": 0.8,
+      "dayPartWeights": [
+        3,
+        2,
+        3,
+        4
+      ],
+      "dayPartAgreement": 8,
+      "reporting": [
+        2,
+        3
+      ],
+      "nightReportingMedian": 1.3,
+      "nightReportingSpread": 0.3,
+      "nightAnnoyance": 3,
+      "levelMean": 15,
+      "levelSpread": 5,
+      "levelNoise": 4,
+      "ambient": [
+        33,
+        5
+      ],
+      "floor": [
+        28,
+        4
+      ],
+      "compressing": 0.2,
+      "compression": 0.6
+    },
+    "harsh": {
+      "areas": 22,
+      "households": 1500,
+      "rateMedian": 1.5,
+      "rateSpread": 0.6,
+      "exposureSpread": 1.2,
+      "dayPartWeights": [
+        3,
+        2,
+        3,
+        4
+      ],
+      "dayPartAgreement": 3,
+      "reporting": [
+        1,
+        4
+      ],
+      "nightReportingMedian": 1.3,
+      "nightReportingSpread": 0.5,
+      "nightAnnoyance": 3,
+      "levelMean": 15,
+      "levelSpread": 5,
+      "levelNoise": 4,
+      "ambient": [
+        33,
+        5
+      ],
+      "floor": [
+        28,
+        4
+      ],
+      "compressing": 0.2,
+      "compression": 0.6
+    }
+  },
+  "sizes": [
+    {
+      "world": "assumed",
+      "selection": 0,
+      "contributors": 5,
+      "nightShare": {
+        "pooled": {
+          "meanError": 10.4,
+          "error90": 22.6,
+          "bias": 4.5,
+          "rankAgreement": 0.69
+        },
+        "device-mean": {
+          "meanError": 11,
+          "error90": 22.9,
+          "bias": 4,
+          "rankAgreement": 0.65
+        },
+        "device-trimmed": {
+          "meanError": 15.5,
+          "error90": 33.4,
+          "bias": 5.1,
+          "rankAgreement": 0.65
+        }
+      },
+      "rate": {
+        "rankAgreementMedian": 0.6,
+        "rankAgreementMean": 0.68,
+        "ratioToHeard": 0.37
+      }
+    },
+    {
+      "world": "assumed",
+      "selection": 0,
+      "contributors": 10,
+      "nightShare": {
+        "pooled": {
+          "meanError": 8,
+          "error90": 17.5,
+          "bias": 4.8,
+          "rankAgreement": 0.78
+        },
+        "device-mean": {
+          "meanError": 8.3,
+          "error90": 17.5,
+          "bias": 4.3,
+          "rankAgreement": 0.76
+        },
+        "device-trimmed": {
+          "meanError": 12.9,
+          "error90": 28.5,
+          "bias": 5.7,
+          "rankAgreement": 0.77
+        }
+      },
+      "rate": {
+        "rankAgreementMedian": 0.76,
+        "rankAgreementMean": 0.79,
+        "ratioToHeard": 0.37
+      }
+    },
+    {
+      "world": "assumed",
+      "selection": 0,
+      "contributors": 20,
+      "nightShare": {
+        "pooled": {
+          "meanError": 6.5,
+          "error90": 13.9,
+          "bias": 4.9,
+          "rankAgreement": 0.87
+        },
+        "device-mean": {
+          "meanError": 6.4,
+          "error90": 13.8,
+          "bias": 4.4,
+          "rankAgreement": 0.86
+        },
+        "device-trimmed": {
+          "meanError": 11.1,
+          "error90": 25,
+          "bias": 6,
+          "rankAgreement": 0.86
+        }
+      },
+      "rate": {
+        "rankAgreementMedian": 0.83,
+        "rankAgreementMean": 0.87,
+        "ratioToHeard": 0.36
+      }
+    },
+    {
+      "world": "assumed",
+      "selection": 0,
+      "contributors": 50,
+      "nightShare": {
+        "pooled": {
+          "meanError": 5.4,
+          "error90": 10.7,
+          "bias": 4.9,
+          "rankAgreement": 0.94
+        },
+        "device-mean": {
+          "meanError": 5.1,
+          "error90": 10.4,
+          "bias": 4.3,
+          "rankAgreement": 0.93
+        },
+        "device-trimmed": {
+          "meanError": 9.6,
+          "error90": 21.5,
+          "bias": 6.2,
+          "rankAgreement": 0.92
+        }
+      },
+      "rate": {
+        "rankAgreementMedian": 0.9,
+        "rankAgreementMean": 0.94,
+        "ratioToHeard": 0.36
+      }
+    },
+    {
+      "world": "assumed",
+      "selection": 0,
+      "contributors": 100,
+      "nightShare": {
+        "pooled": {
+          "meanError": 4.9,
+          "error90": 9.1,
+          "bias": 4.8,
+          "rankAgreement": 0.96
+        },
+        "device-mean": {
+          "meanError": 4.5,
+          "error90": 8.6,
+          "bias": 4.3,
+          "rankAgreement": 0.96
+        },
+        "device-trimmed": {
+          "meanError": 8.9,
+          "error90": 20.3,
+          "bias": 6.1,
+          "rankAgreement": 0.96
+        }
+      },
+      "rate": {
+        "rankAgreementMedian": 0.93,
+        "rankAgreementMean": 0.96,
+        "ratioToHeard": 0.35
+      }
+    },
+    {
+      "world": "assumed",
+      "selection": 1,
+      "contributors": 5,
+      "nightShare": {
+        "pooled": {
+          "meanError": 12,
+          "error90": 26,
+          "bias": 9.2,
+          "rankAgreement": 0.72
+        },
+        "device-mean": {
+          "meanError": 12.5,
+          "error90": 27.4,
+          "bias": 9.6,
+          "rankAgreement": 0.7
+        },
+        "device-trimmed": {
+          "meanError": 16,
+          "error90": 35.7,
+          "bias": 11.5,
+          "rankAgreement": 0.7
+        }
+      },
+      "rate": {
+        "rankAgreementMedian": 0.67,
+        "rankAgreementMean": 0.72,
+        "ratioToHeard": 0.65
+      }
+    },
+    {
+      "world": "assumed",
+      "selection": 1,
+      "contributors": 10,
+      "nightShare": {
+        "pooled": {
+          "meanError": 9.9,
+          "error90": 20.6,
+          "bias": 8.8,
+          "rankAgreement": 0.82
+        },
+        "device-mean": {
+          "meanError": 10.4,
+          "error90": 21.4,
+          "bias": 9.2,
+          "rankAgreement": 0.81
+        },
+        "device-trimmed": {
+          "meanError": 14,
+          "error90": 30.4,
+          "bias": 11.7,
+          "rankAgreement": 0.81
+        }
+      },
+      "rate": {
+        "rankAgreementMedian": 0.78,
+        "rankAgreementMean": 0.82,
+        "ratioToHeard": 0.65
+      }
+    },
+    {
+      "world": "assumed",
+      "selection": 1,
+      "contributors": 20,
+      "nightShare": {
+        "pooled": {
+          "meanError": 9.3,
+          "error90": 17.5,
+          "bias": 9,
+          "rankAgreement": 0.89
+        },
+        "device-mean": {
+          "meanError": 9.6,
+          "error90": 18.1,
+          "bias": 9.3,
+          "rankAgreement": 0.88
+        },
+        "device-trimmed": {
+          "meanError": 13.2,
+          "error90": 27.5,
+          "bias": 12.1,
+          "rankAgreement": 0.88
+        }
+      },
+      "rate": {
+        "rankAgreementMedian": 0.86,
+        "rankAgreementMean": 0.89,
+        "ratioToHeard": 0.64
+      }
+    },
+    {
+      "world": "assumed",
+      "selection": 1,
+      "contributors": 50,
+      "nightShare": {
+        "pooled": {
+          "meanError": 8.7,
+          "error90": 14.5,
+          "bias": 8.6,
+          "rankAgreement": 0.95
+        },
+        "device-mean": {
+          "meanError": 9.1,
+          "error90": 15.1,
+          "bias": 9,
+          "rankAgreement": 0.94
+        },
+        "device-trimmed": {
+          "meanError": 12.7,
+          "error90": 25.1,
+          "bias": 12.1,
+          "rankAgreement": 0.94
+        }
+      },
+      "rate": {
+        "rankAgreementMedian": 0.92,
+        "rankAgreementMean": 0.95,
+        "ratioToHeard": 0.63
+      }
+    },
+    {
+      "world": "assumed",
+      "selection": 1,
+      "contributors": 100,
+      "nightShare": {
+        "pooled": {
+          "meanError": 8.6,
+          "error90": 13,
+          "bias": 8.6,
+          "rankAgreement": 0.97
+        },
+        "device-mean": {
+          "meanError": 9,
+          "error90": 13.7,
+          "bias": 9,
+          "rankAgreement": 0.96
+        },
+        "device-trimmed": {
+          "meanError": 12.6,
+          "error90": 24.3,
+          "bias": 12.1,
+          "rankAgreement": 0.96
+        }
+      },
+      "rate": {
+        "rankAgreementMedian": 0.95,
+        "rankAgreementMean": 0.97,
+        "ratioToHeard": 0.6
+      }
+    },
+    {
+      "world": "assumed",
+      "selection": -1,
+      "contributors": 5,
+      "nightShare": {
+        "pooled": {
+          "meanError": 11.4,
+          "error90": 24.6,
+          "bias": 7.8,
+          "rankAgreement": 0.71
+        },
+        "device-mean": {
+          "meanError": 12,
+          "error90": 25.7,
+          "bias": 8,
+          "rankAgreement": 0.67
+        },
+        "device-trimmed": {
+          "meanError": 15.6,
+          "error90": 33.5,
+          "bias": 9.7,
+          "rankAgreement": 0.67
+        }
+      },
+      "rate": {
+        "rankAgreementMedian": 0.61,
+        "rankAgreementMean": 0.67,
+        "ratioToHeard": 0.56
+      }
+    },
+    {
+      "world": "assumed",
+      "selection": -1,
+      "contributors": 10,
+      "nightShare": {
+        "pooled": {
+          "meanError": 9.6,
+          "error90": 20,
+          "bias": 8,
+          "rankAgreement": 0.82
+        },
+        "device-mean": {
+          "meanError": 10,
+          "error90": 20.6,
+          "bias": 8.2,
+          "rankAgreement": 0.79
+        },
+        "device-trimmed": {
+          "meanError": 13.9,
+          "error90": 29.8,
+          "bias": 10.6,
+          "rankAgreement": 0.8
+        }
+      },
+      "rate": {
+        "rankAgreementMedian": 0.68,
+        "rankAgreementMean": 0.73,
+        "ratioToHeard": 0.56
+      }
+    },
+    {
+      "world": "assumed",
+      "selection": -1,
+      "contributors": 20,
+      "nightShare": {
+        "pooled": {
+          "meanError": 8.4,
+          "error90": 16.4,
+          "bias": 7.7,
+          "rankAgreement": 0.88
+        },
+        "device-mean": {
+          "meanError": 8.5,
+          "error90": 17,
+          "bias": 7.7,
+          "rankAgreement": 0.87
+        },
+        "device-trimmed": {
+          "meanError": 12.4,
+          "error90": 26.6,
+          "bias": 10.3,
+          "rankAgreement": 0.87
+        }
+      },
+      "rate": {
+        "rankAgreementMedian": 0.76,
+        "rankAgreementMean": 0.79,
+        "ratioToHeard": 0.55
+      }
+    },
+    {
+      "world": "assumed",
+      "selection": -1,
+      "contributors": 50,
+      "nightShare": {
+        "pooled": {
+          "meanError": 8,
+          "error90": 13.8,
+          "bias": 7.9,
+          "rankAgreement": 0.94
+        },
+        "device-mean": {
+          "meanError": 8.2,
+          "error90": 14.6,
+          "bias": 8.1,
+          "rankAgreement": 0.92
+        },
+        "device-trimmed": {
+          "meanError": 12.1,
+          "error90": 25.2,
+          "bias": 11,
+          "rankAgreement": 0.92
+        }
+      },
+      "rate": {
+        "rankAgreementMedian": 0.82,
+        "rankAgreementMean": 0.85,
+        "ratioToHeard": 0.55
+      }
+    },
+    {
+      "world": "assumed",
+      "selection": -1,
+      "contributors": 100,
+      "nightShare": {
+        "pooled": {
+          "meanError": 7.6,
+          "error90": 12.3,
+          "bias": 7.5,
+          "rankAgreement": 0.96
+        },
+        "device-mean": {
+          "meanError": 7.7,
+          "error90": 12.6,
+          "bias": 7.7,
+          "rankAgreement": 0.95
+        },
+        "device-trimmed": {
+          "meanError": 11.5,
+          "error90": 23.6,
+          "bias": 10.6,
+          "rankAgreement": 0.94
+        }
+      },
+      "rate": {
+        "rankAgreementMedian": 0.85,
+        "rankAgreementMean": 0.89,
+        "ratioToHeard": 0.54
+      }
+    },
+    {
+      "world": "harsh",
+      "selection": 0,
+      "contributors": 5,
+      "nightShare": {
+        "pooled": {
+          "meanError": 13.6,
+          "error90": 29,
+          "bias": 5.4,
+          "rankAgreement": 0.59
+        },
+        "device-mean": {
+          "meanError": 12.7,
+          "error90": 26.7,
+          "bias": 4.5,
+          "rankAgreement": 0.6
+        },
+        "device-trimmed": {
+          "meanError": 19.3,
+          "error90": 41.8,
+          "bias": 5.6,
+          "rankAgreement": 0.58
+        }
+      },
+      "rate": {
+        "rankAgreementMedian": 0.42,
+        "rankAgreementMean": 0.48,
+        "ratioToHeard": 0.18
+      }
+    },
+    {
+      "world": "harsh",
+      "selection": 0,
+      "contributors": 10,
+      "nightShare": {
+        "pooled": {
+          "meanError": 10.4,
+          "error90": 22.9,
+          "bias": 5.2,
+          "rankAgreement": 0.68
+        },
+        "device-mean": {
+          "meanError": 9.4,
+          "error90": 19.6,
+          "bias": 4.4,
+          "rankAgreement": 0.71
+        },
+        "device-trimmed": {
+          "meanError": 16,
+          "error90": 35.5,
+          "bias": 5.9,
+          "rankAgreement": 0.7
+        }
+      },
+      "rate": {
+        "rankAgreementMedian": 0.58,
+        "rankAgreementMean": 0.62,
+        "ratioToHeard": 0.19
+      }
+    },
+    {
+      "world": "harsh",
+      "selection": 0,
+      "contributors": 20,
+      "nightShare": {
+        "pooled": {
+          "meanError": 8.7,
+          "error90": 19.2,
+          "bias": 5.8,
+          "rankAgreement": 0.77
+        },
+        "device-mean": {
+          "meanError": 7.3,
+          "error90": 15.7,
+          "bias": 4.6,
+          "rankAgreement": 0.8
+        },
+        "device-trimmed": {
+          "meanError": 13.9,
+          "error90": 31.5,
+          "bias": 6.5,
+          "rankAgreement": 0.79
+        }
+      },
+      "rate": {
+        "rankAgreementMedian": 0.68,
+        "rankAgreementMean": 0.73,
+        "ratioToHeard": 0.19
+      }
+    },
+    {
+      "world": "harsh",
+      "selection": 0,
+      "contributors": 50,
+      "nightShare": {
+        "pooled": {
+          "meanError": 7,
+          "error90": 14.7,
+          "bias": 6,
+          "rankAgreement": 0.88
+        },
+        "device-mean": {
+          "meanError": 5.5,
+          "error90": 11.3,
+          "bias": 4.6,
+          "rankAgreement": 0.91
+        },
+        "device-trimmed": {
+          "meanError": 12.2,
+          "error90": 27.6,
+          "bias": 6.8,
+          "rankAgreement": 0.9
+        }
+      },
+      "rate": {
+        "rankAgreementMedian": 0.79,
+        "rankAgreementMean": 0.84,
+        "ratioToHeard": 0.18
+      }
+    },
+    {
+      "world": "harsh",
+      "selection": 0,
+      "contributors": 100,
+      "nightShare": {
+        "pooled": {
+          "meanError": 6.3,
+          "error90": 12,
+          "bias": 6,
+          "rankAgreement": 0.93
+        },
+        "device-mean": {
+          "meanError": 4.8,
+          "error90": 9.4,
+          "bias": 4.5,
+          "rankAgreement": 0.95
+        },
+        "device-trimmed": {
+          "meanError": 11.4,
+          "error90": 26.1,
+          "bias": 6.9,
+          "rankAgreement": 0.94
+        }
+      },
+      "rate": {
+        "rankAgreementMedian": 0.84,
+        "rankAgreementMean": 0.91,
+        "ratioToHeard": 0.18
+      }
+    },
+    {
+      "world": "harsh",
+      "selection": 1,
+      "contributors": 5,
+      "nightShare": {
+        "pooled": {
+          "meanError": 15.6,
+          "error90": 33.6,
+          "bias": 11.5,
+          "rankAgreement": 0.62
+        },
+        "device-mean": {
+          "meanError": 14.4,
+          "error90": 30.2,
+          "bias": 11,
+          "rankAgreement": 0.65
+        },
+        "device-trimmed": {
+          "meanError": 19.6,
+          "error90": 42.7,
+          "bias": 13.8,
+          "rankAgreement": 0.64
+        }
+      },
+      "rate": {
+        "rankAgreementMedian": 0.51,
+        "rankAgreementMean": 0.56,
+        "ratioToHeard": 0.46
+      }
+    },
+    {
+      "world": "harsh",
+      "selection": 1,
+      "contributors": 10,
+      "nightShare": {
+        "pooled": {
+          "meanError": 13.8,
+          "error90": 29.2,
+          "bias": 12,
+          "rankAgreement": 0.73
+        },
+        "device-mean": {
+          "meanError": 12.4,
+          "error90": 25.2,
+          "bias": 10.9,
+          "rankAgreement": 0.76
+        },
+        "device-trimmed": {
+          "meanError": 17.8,
+          "error90": 38.5,
+          "bias": 14.6,
+          "rankAgreement": 0.76
+        }
+      },
+      "rate": {
+        "rankAgreementMedian": 0.64,
+        "rankAgreementMean": 0.66,
+        "ratioToHeard": 0.47
+      }
+    },
+    {
+      "world": "harsh",
+      "selection": 1,
+      "contributors": 20,
+      "nightShare": {
+        "pooled": {
+          "meanError": 11.9,
+          "error90": 23.1,
+          "bias": 11.3,
+          "rankAgreement": 0.82
+        },
+        "device-mean": {
+          "meanError": 11,
+          "error90": 20.7,
+          "bias": 10.6,
+          "rankAgreement": 0.86
+        },
+        "device-trimmed": {
+          "meanError": 16.6,
+          "error90": 34.5,
+          "bias": 14.9,
+          "rankAgreement": 0.85
+        }
+      },
+      "rate": {
+        "rankAgreementMedian": 0.73,
+        "rankAgreementMean": 0.78,
+        "ratioToHeard": 0.46
+      }
+    },
+    {
+      "world": "harsh",
+      "selection": 1,
+      "contributors": 50,
+      "nightShare": {
+        "pooled": {
+          "meanError": 11.1,
+          "error90": 18.7,
+          "bias": 11,
+          "rankAgreement": 0.91
+        },
+        "device-mean": {
+          "meanError": 10.5,
+          "error90": 16.9,
+          "bias": 10.4,
+          "rankAgreement": 0.92
+        },
+        "device-trimmed": {
+          "meanError": 16.1,
+          "error90": 31.4,
+          "bias": 15.1,
+          "rankAgreement": 0.92
+        }
+      },
+      "rate": {
+        "rankAgreementMedian": 0.85,
+        "rankAgreementMean": 0.89,
+        "ratioToHeard": 0.42
+      }
+    },
+    {
+      "world": "harsh",
+      "selection": 1,
+      "contributors": 100,
+      "nightShare": {
+        "pooled": {
+          "meanError": 10.4,
+          "error90": 15.9,
+          "bias": 10.4,
+          "rankAgreement": 0.95
+        },
+        "device-mean": {
+          "meanError": 10.1,
+          "error90": 14.9,
+          "bias": 10.1,
+          "rankAgreement": 0.96
+        },
+        "device-trimmed": {
+          "meanError": 15.6,
+          "error90": 30.3,
+          "bias": 14.7,
+          "rankAgreement": 0.95
+        }
+      },
+      "rate": {
+        "rankAgreementMedian": 0.92,
+        "rankAgreementMean": 0.95,
+        "ratioToHeard": 0.4
+      }
+    },
+    {
+      "world": "harsh",
+      "selection": -1,
+      "contributors": 5,
+      "nightShare": {
+        "pooled": {
+          "meanError": 14.8,
+          "error90": 33.3,
+          "bias": 9.6,
+          "rankAgreement": 0.61
+        },
+        "device-mean": {
+          "meanError": 13.7,
+          "error90": 29.5,
+          "bias": 9,
+          "rankAgreement": 0.62
+        },
+        "device-trimmed": {
+          "meanError": 19.2,
+          "error90": 42.9,
+          "bias": 11.3,
+          "rankAgreement": 0.63
+        }
+      },
+      "rate": {
+        "rankAgreementMedian": 0.42,
+        "rankAgreementMean": 0.43,
+        "ratioToHeard": 0.37
+      }
+    },
+    {
+      "world": "harsh",
+      "selection": -1,
+      "contributors": 10,
+      "nightShare": {
+        "pooled": {
+          "meanError": 12.7,
+          "error90": 27.2,
+          "bias": 10,
+          "rankAgreement": 0.7
+        },
+        "device-mean": {
+          "meanError": 11.4,
+          "error90": 23.6,
+          "bias": 9.2,
+          "rankAgreement": 0.75
+        },
+        "device-trimmed": {
+          "meanError": 17.1,
+          "error90": 37.2,
+          "bias": 12.3,
+          "rankAgreement": 0.75
+        }
+      },
+      "rate": {
+        "rankAgreementMedian": 0.5,
+        "rankAgreementMean": 0.53,
+        "ratioToHeard": 0.37
+      }
+    },
+    {
+      "world": "harsh",
+      "selection": -1,
+      "contributors": 20,
+      "nightShare": {
+        "pooled": {
+          "meanError": 11.1,
+          "error90": 22.9,
+          "bias": 10,
+          "rankAgreement": 0.8
+        },
+        "device-mean": {
+          "meanError": 9.9,
+          "error90": 19.7,
+          "bias": 9.1,
+          "rankAgreement": 0.84
+        },
+        "device-trimmed": {
+          "meanError": 15.8,
+          "error90": 33.5,
+          "bias": 13,
+          "rankAgreement": 0.84
+        }
+      },
+      "rate": {
+        "rankAgreementMedian": 0.55,
+        "rankAgreementMean": 0.58,
+        "ratioToHeard": 0.36
+      }
+    },
+    {
+      "world": "harsh",
+      "selection": -1,
+      "contributors": 50,
+      "nightShare": {
+        "pooled": {
+          "meanError": 9.9,
+          "error90": 17.9,
+          "bias": 9.6,
+          "rankAgreement": 0.89
+        },
+        "device-mean": {
+          "meanError": 9.1,
+          "error90": 16,
+          "bias": 9,
+          "rankAgreement": 0.91
+        },
+        "device-trimmed": {
+          "meanError": 15,
+          "error90": 30.7,
+          "bias": 13.2,
+          "rankAgreement": 0.91
+        }
+      },
+      "rate": {
+        "rankAgreementMedian": 0.64,
+        "rankAgreementMean": 0.68,
+        "ratioToHeard": 0.35
+      }
+    },
+    {
+      "world": "harsh",
+      "selection": -1,
+      "contributors": 100,
+      "nightShare": {
+        "pooled": {
+          "meanError": 9.3,
+          "error90": 15.5,
+          "bias": 9.3,
+          "rankAgreement": 0.94
+        },
+        "device-mean": {
+          "meanError": 8.7,
+          "error90": 14.1,
+          "bias": 8.7,
+          "rankAgreement": 0.94
+        },
+        "device-trimmed": {
+          "meanError": 14.5,
+          "error90": 29.2,
+          "bias": 12.9,
+          "rankAgreement": 0.94
+        }
+      },
+      "rate": {
+        "rankAgreementMedian": 0.68,
+        "rankAgreementMean": 0.76,
+        "ratioToHeard": 0.34
+      }
+    }
+  ],
+  "influence": [
+    {
+      "honest": 20,
+      "attackers": 1,
+      "nightShift": {
+        "pooled": 18.6,
+        "device-mean": 3.1,
+        "device-trimmed": 3.1
+      },
+      "perWeekShiftMedian": 0.11,
+      "perWeekShiftMean": 0.56
+    },
+    {
+      "honest": 20,
+      "attackers": 2,
+      "nightShift": {
+        "pooled": 28.3,
+        "device-mean": 5.9,
+        "device-trimmed": 6.2
+      },
+      "perWeekShiftMedian": 0.21,
+      "perWeekShiftMean": 1.07
+    },
+    {
+      "honest": 20,
+      "attackers": 4,
+      "nightShift": {
+        "pooled": 38.8,
+        "device-mean": 10.9,
+        "device-trimmed": 13
+      },
+      "perWeekShiftMedian": 0.44,
+      "perWeekShiftMean": 1.96
+    },
+    {
+      "honest": 20,
+      "attackers": 5,
+      "nightShift": {
+        "pooled": 42,
+        "device-mean": 13.1,
+        "device-trimmed": 16.9
+      },
+      "perWeekShiftMedian": 0.57,
+      "perWeekShiftMean": 2.36
+    },
+    {
+      "honest": 20,
+      "attackers": 8,
+      "nightShift": {
+        "pooled": 48.2,
+        "device-mean": 18.7,
+        "device-trimmed": 26.2
+      },
+      "perWeekShiftMedian": 1.06,
+      "perWeekShiftMean": 3.37
+    },
+    {
+      "honest": 20,
+      "attackers": 10,
+      "nightShift": {
+        "pooled": 50.7,
+        "device-mean": 21.8,
+        "device-trimmed": 32.1
+      },
+      "perWeekShiftMedian": 1.46,
+      "perWeekShiftMean": 3.93
+    },
+    {
+      "honest": 20,
+      "attackers": 20,
+      "nightShift": {
+        "pooled": 56.9,
+        "device-mean": 32.7,
+        "device-trimmed": 48.1
+      },
+      "perWeekShiftMedian": 9.06,
+      "perWeekShiftMean": 5.89
+    },
+    {
+      "honest": 50,
+      "attackers": 1,
+      "nightShift": {
+        "pooled": 9.5,
+        "device-mean": 1.3,
+        "device-trimmed": 1.3
+      },
+      "perWeekShiftMedian": 0.04,
+      "perWeekShiftMean": 0.23
+    },
+    {
+      "honest": 50,
+      "attackers": 2,
+      "nightShift": {
+        "pooled": 16.3,
+        "device-mean": 2.5,
+        "device-trimmed": 2.6
+      },
+      "perWeekShiftMedian": 0.08,
+      "perWeekShiftMean": 0.46
+    },
+    {
+      "honest": 50,
+      "attackers": 4,
+      "nightShift": {
+        "pooled": 25.5,
+        "device-mean": 4.8,
+        "device-trimmed": 5.4
+      },
+      "perWeekShiftMedian": 0.16,
+      "perWeekShiftMean": 0.88
+    },
+    {
+      "honest": 50,
+      "attackers": 5,
+      "nightShift": {
+        "pooled": 28.9,
+        "device-mean": 5.9,
+        "device-trimmed": 7
+      },
+      "perWeekShiftMedian": 0.2,
+      "perWeekShiftMean": 1.08
+    },
+    {
+      "honest": 50,
+      "attackers": 8,
+      "nightShift": {
+        "pooled": 36,
+        "device-mean": 8.9,
+        "device-trimmed": 11.3
+      },
+      "perWeekShiftMedian": 0.32,
+      "perWeekShiftMean": 1.64
+    },
+    {
+      "honest": 50,
+      "attackers": 10,
+      "nightShift": {
+        "pooled": 39.4,
+        "device-mean": 10.8,
+        "device-trimmed": 14.5
+      },
+      "perWeekShiftMedian": 0.42,
+      "perWeekShiftMean": 1.98
+    },
+    {
+      "honest": 50,
+      "attackers": 20,
+      "nightShift": {
+        "pooled": 48.7,
+        "device-mean": 18.5,
+        "device-trimmed": 28.2
+      },
+      "perWeekShiftMedian": 0.94,
+      "perWeekShiftMean": 3.39
+    }
+  ],
+  "levels": {
+    "table": [
+      {
+        "contributors": 10,
+        "pooledMean": 0.85,
+        "deviceMedian": 0.81,
+        "rankWithinDevice": 0
+      },
+      {
+        "contributors": 30,
+        "pooledMean": 0.93,
+        "deviceMedian": 0.9,
+        "rankWithinDevice": 0
+      },
+      {
+        "contributors": 100,
+        "pooledMean": 0.97,
+        "deviceMedian": 0.96,
+        "rankWithinDevice": 0
+      }
+    ],
+    "phones": [
+      {
+        "trueAbove": 5,
+        "p5": 1,
+        "p50": 4,
+        "p95": 5
+      },
+      {
+        "trueAbove": 10,
+        "p5": 4,
+        "p50": 8,
+        "p95": 10
+      },
+      {
+        "trueAbove": 15,
+        "p5": 7,
+        "p50": 13,
+        "p95": 15
+      },
+      {
+        "trueAbove": 20,
+        "p5": 10,
+        "p50": 18,
+        "p95": 20
+      },
+      {
+        "trueAbove": 30,
+        "p5": 16,
+        "p50": 28,
+        "p95": 30
+      }
+    ]
+  },
+  "withinArea": [
+    {
+      "contributors": 5,
+      "readingsPerPhone": 6,
+      "rankSign": 93,
+      "rankAgreement": 0.84,
+      "decibelSign": 94,
+      "decibelAgreement": 0.89
+    },
+    {
+      "contributors": 10,
+      "readingsPerPhone": 6,
+      "rankSign": 96,
+      "rankAgreement": 0.89,
+      "decibelSign": 99,
+      "decibelAgreement": 0.94
+    },
+    {
+      "contributors": 20,
+      "readingsPerPhone": 6,
+      "rankSign": 98,
+      "rankAgreement": 0.94,
+      "decibelSign": 99,
+      "decibelAgreement": 0.97
+    },
+    {
+      "contributors": 50,
+      "readingsPerPhone": 6,
+      "rankSign": 97,
+      "rankAgreement": 0.95,
+      "decibelSign": 100,
+      "decibelAgreement": 0.97
+    },
+    {
+      "contributors": 5,
+      "readingsPerPhone": 12,
+      "rankSign": 95,
+      "rankAgreement": 0.89,
+      "decibelSign": 99,
+      "decibelAgreement": 0.95
+    },
+    {
+      "contributors": 10,
+      "readingsPerPhone": 12,
+      "rankSign": 98,
+      "rankAgreement": 0.92,
+      "decibelSign": 99,
+      "decibelAgreement": 0.96
+    },
+    {
+      "contributors": 20,
+      "readingsPerPhone": 12,
+      "rankSign": 100,
+      "rankAgreement": 0.94,
+      "decibelSign": 100,
+      "decibelAgreement": 0.96
+    },
+    {
+      "contributors": 50,
+      "readingsPerPhone": 12,
+      "rankSign": 97,
+      "rankAgreement": 0.95,
+      "decibelSign": 100,
+      "decibelAgreement": 0.97
+    },
+    {
+      "contributors": 5,
+      "readingsPerPhone": 24,
+      "rankSign": 96,
+      "rankAgreement": 0.92,
+      "decibelSign": 99,
+      "decibelAgreement": 0.95
+    },
+    {
+      "contributors": 10,
+      "readingsPerPhone": 24,
+      "rankSign": 99,
+      "rankAgreement": 0.94,
+      "decibelSign": 100,
+      "decibelAgreement": 0.97
+    },
+    {
+      "contributors": 20,
+      "readingsPerPhone": 24,
+      "rankSign": 99,
+      "rankAgreement": 0.95,
+      "decibelSign": 100,
+      "decibelAgreement": 0.97
+    },
+    {
+      "contributors": 50,
+      "readingsPerPhone": 24,
+      "rankSign": 97,
+      "rankAgreement": 0.95,
+      "decibelSign": 100,
+      "decibelAgreement": 0.97
+    },
+    {
+      "contributors": 5,
+      "readingsPerPhone": 48,
+      "rankSign": 96,
+      "rankAgreement": 0.92,
+      "decibelSign": 99,
+      "decibelAgreement": 0.96
+    },
+    {
+      "contributors": 10,
+      "readingsPerPhone": 48,
+      "rankSign": 96,
+      "rankAgreement": 0.94,
+      "decibelSign": 99,
+      "decibelAgreement": 0.97
+    },
+    {
+      "contributors": 20,
+      "readingsPerPhone": 48,
+      "rankSign": 99,
+      "rankAgreement": 0.95,
+      "decibelSign": 100,
+      "decibelAgreement": 0.97
+    },
+    {
+      "contributors": 50,
+      "readingsPerPhone": 48,
+      "rankSign": 98,
+      "rankAgreement": 0.95,
+      "decibelSign": 100,
+      "decibelAgreement": 0.97
+    }
+  ],
+  "shown": [
+    {
+      "contributors": 20,
+      "dayPartsShown": 3.6,
+      "categoriesShown": 5.9,
+      "allDayParts": 80
+    },
+    {
+      "contributors": 30,
+      "dayPartsShown": 3.9,
+      "categoriesShown": 6.6,
+      "allDayParts": 93
+    },
+    {
+      "contributors": 50,
+      "dayPartsShown": 4,
+      "categoriesShown": 7.1,
+      "allDayParts": 99
+    },
+    {
+      "contributors": 100,
+      "dayPartsShown": 4,
+      "categoriesShown": 7.6,
+      "allDayParts": 100
+    },
+    {
+      "contributors": 200,
+      "dayPartsShown": 4,
+      "categoriesShown": 8.1,
+      "allDayParts": 100
+    }
+  ],
+  "linkage": [
+    {
+      "contributors": 20,
+      "uniqueMonth": 100,
+      "oneFactMedian": 2,
+      "oneFactAlone": 41,
+      "twoFactsMedian": 1,
+      "twoFactsAlone": 85
+    },
+    {
+      "contributors": 50,
+      "uniqueMonth": 99,
+      "oneFactMedian": 3,
+      "oneFactAlone": 24,
+      "twoFactsMedian": 1,
+      "twoFactsAlone": 80
+    },
+    {
+      "contributors": 200,
+      "uniqueMonth": 97,
+      "oneFactMedian": 8,
+      "oneFactAlone": 7,
+      "twoFactsMedian": 1,
+      "twoFactsAlone": 61
+    },
+    {
+      "contributors": 1000,
+      "uniqueMonth": 91,
+      "oneFactMedian": 33,
+      "oneFactAlone": 1,
+      "twoFactsMedian": 3,
+      "twoFactsAlone": 30
+    }
+  ]
+}

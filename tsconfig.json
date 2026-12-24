@@ -23,6 +23,7 @@
     "src/mcp",
     "test",
     "scripts",
+    "sim",
     "vite.config.ts",
     "vitest.config.ts",
     "playwright.config.ts"
