@@ -1,5 +1,7 @@
 # noise-log
 
+[![CI](https://github.com/ACHultman/noise-log/actions/workflows/ci.yml/badge.svg)](https://github.com/ACHultman/noise-log/actions/workflows/ci.yml)
+
 A phone web app for keeping an honest, timestamped record of a noise problem: construction at 6 a.m., a neighbour's subwoofer, a bar's patio. It is meant to be useful when you complain to a landlord, a strata council or the city.
 
 **Open it: https://achultman.github.io/noise-log/**
