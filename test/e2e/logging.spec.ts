@@ -142,6 +142,10 @@ test.describe('logging an incident', () => {
   });
 
   test('a refused microphone is explained, and a manual entry still works', async ({ page }) => {
+    // The form refuses a start time in the future, and the times below are typed
+    // for today. Without a fixed clock this fails on any run before 02:10, which
+    // on a UTC runner is every evening in Vancouver.
+    await page.clock.setFixedTime(new Date(2026, 5, 15, 12, 0));
     await installFakeMic(page, { reject: 'NotAllowedError' });
     await page.goto('./');
     await page.getByRole('button', { name: /^Start/ }).click();
