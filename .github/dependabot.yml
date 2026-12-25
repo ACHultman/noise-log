@@ -9,16 +9,16 @@ updates:
     groups:
       dev:
         dependency-type: development
-        update-types: ["minor", "patch"]
+        update-types: ['minor', 'patch']
     ignore:
       # The types follow the oldest Node in `engines` (22), so an API newer
       # than that does not compile. Raise both together, by hand.
-      - dependency-name: "@types/node"
-        update-types: ["version-update:semver-major"]
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
       # typescript-eslint sets the TypeScript versions it works with. A new
       # TypeScript major waits for it; take that bump by hand.
       - dependency-name: typescript
-        update-types: ["version-update:semver-major"]
+        update-types: ['version-update:semver-major']
   # Every action bump in one pull request a week.
   - package-ecosystem: github-actions
     directory: /
@@ -26,4 +26,4 @@ updates:
       interval: weekly
     groups:
       actions:
-        patterns: ["*"]
+        patterns: ['*']
